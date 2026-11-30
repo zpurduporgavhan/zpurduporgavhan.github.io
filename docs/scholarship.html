@@ -135,7 +135,7 @@
 
 <div class="scholarship-toolbar">
   <div>
-    <strong>📝 Scholarship Exam 2027 Practice Portal (Std 4 &amp; Std 7 – Urdu, Maths &amp; Intelligence)</strong>
+    <strong>📝 Scholarship Exam 2027 Practice Portal (Std 4 &amp; Std 7 – Urdu, Maths, Intelligence &amp; 7th English)</strong>
     <span style="color:#6b7b99; margin-left:6px;">| اسکالرشپ امتحان 2027 مشقی پورٹل</span>
   </div>
   <div class="scholarship-toolbar-actions">
@@ -1211,6 +1211,119 @@
       100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
     }
 
+
+    /* English LTR Mode Support */
+    .english-ltr-card {
+      direction: ltr;
+      text-align: left;
+      font-family: &#x27;Segoe UI&#x27;, Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.65;
+    }
+    .english-ltr-card .q-text-body {
+      font-size: 1.08rem;
+      line-height: 1.6;
+      direction: ltr;
+      text-align: left;
+    }
+    .english-ltr-card .choice-btn {
+      direction: ltr;
+      text-align: left;
+      font-size: 1.02rem;
+      line-height: 1.5;
+    }
+    .english-ltr-card .explanation-strip {
+      direction: ltr;
+      text-align: left;
+      line-height: 1.6;
+    }
+    .english-passage-box {
+      direction: ltr;
+      text-align: left;
+      font-family: &#x27;Segoe UI&#x27;, Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.75;
+    }
+    .english-passage-box .concept-title {
+      font-size: 1.08rem;
+      line-height: 1.5;
+    }
+    .english-passage-box .concept-text {
+      font-size: 1.02rem;
+      line-height: 1.75;
+      text-align: left;
+      white-space: pre-line;
+    }
+    .ad-poster-card {
+      background: linear-gradient(135deg, #ecfdf5, #eff6ff);
+      border: 2.5px solid #0284c7;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      direction: ltr;
+      text-align: left;
+    }
+    .ad-poster-header {
+      background: #0369a1;
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .ad-poster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      align-items: center;
+    }
+    .ad-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .ad-bullets li::before {
+      content: &quot;✔ &quot;;
+      color: #16a34a;
+      font-weight: 800;
+    }
+    .ad-badge-strip {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fef08a;
+      border: 2px dashed #ca8a04;
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-weight: 700;
+      color: #713f12;
+      font-size: 0.9rem;
+    }
+    .music-pill-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid var(--gold-border);
+      color: #fef08a;
+      padding: 3px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .music-pill-btn:hover, .music-pill-btn.playing {
+      background: #facc15;
+      color: #0b132b;
+    }
+
     @media print {
       body {
         background: #ffffff;
@@ -1241,9 +1354,12 @@
     &lt;div class=&quot;header-container&quot;&gt;
       &lt;div class=&quot;top-utility-bar&quot;&gt;
         &lt;span id=&quot;topStdSubjectBadge&quot; class=&quot;std-badge&quot;&gt;🎓 چوتھی جماعت (4th Standard) — مضمون: اُردو (Urdu)&lt;/span&gt;
-        &lt;div class=&quot;visitor-widget&quot; title=&quot;پورٹل پر آنے والے طلباء و اساتذہ کی تعداد&quot;&gt;
-          &lt;span&gt;👁️ کل ملاحظہ کنندگان (Visitors):&lt;/span&gt;
-          &lt;span id=&quot;visitorCounterVal&quot; class=&quot;visitor-count-badge&quot;&gt;4,520&lt;/span&gt;
+        &lt;div style=&quot;display:flex; flex-wrap:wrap; gap:8px; align-items:center;&quot;&gt;
+          &lt;button type=&quot;button&quot; id=&quot;portalBgMusicBtn&quot; class=&quot;music-pill-btn&quot; onclick=&quot;togglePortalMusic()&quot;&gt;🎵 میوزک (Music): OFF&lt;/button&gt;
+          &lt;div class=&quot;visitor-widget&quot; title=&quot;پورٹل پر آنے والے طلباء و اساتذہ کی تعداد&quot;&gt;
+            &lt;span&gt;👁️ کل ملاحظہ کنندگان (Visitors):&lt;/span&gt;
+            &lt;span id=&quot;visitorCounterVal&quot; class=&quot;visitor-count-badge&quot;&gt;4,520&lt;/span&gt;
+          &lt;/div&gt;
         &lt;/div&gt;
       &lt;/div&gt;
 
@@ -1283,9 +1399,9 @@
           &lt;button type=&quot;button&quot; id=&quot;btnClass7&quot; class=&quot;class-choice-btn navy-class&quot; onclick=&quot;selectClass(&#x27;7th&#x27;)&quot;&gt;
             &lt;div&gt;
               &lt;span class=&quot;choice-main-text&quot;&gt;🎓 ساتویں جماعت (7th Standard)&lt;/span&gt;
-              &lt;span class=&quot;choice-sub-text&quot;&gt;اسکالرشپ امتحان 2027 — مضامین: اُردو، ریاضی اور ذہنی آزمائش&lt;/span&gt;
+              &lt;span class=&quot;choice-sub-text&quot;&gt;اسکالرشپ امتحان 2027 — مضامین: اُردو، ریاضی، ذہنی آزمائش اور انگریزی (English)&lt;/span&gt;
             &lt;/div&gt;
-            &lt;span class=&quot;choice-badge&quot;&gt;3 مضامین (60 ماڈلز)&lt;/span&gt;
+            &lt;span class=&quot;choice-badge&quot;&gt;4 مضامین (80 ماڈلز)&lt;/span&gt;
           &lt;/button&gt;
         &lt;/div&gt;
       &lt;/div&gt;
@@ -9998,6 +10114,3810 @@
       }
 ];
 
+    // 5. 7th Standard English Models (20 Quizzes x 15 Questions = 300 Questions)
+    const SEVENTH_ENGLISH_MODELS = [
+  {
+    &quot;id&quot;: 1,
+    &quot;title&quot;: &quot;Quiz 01 — Grammar &amp; Tenses (Part 1)&quot;,
+    &quot;topicLabel&quot;: &quot;Grammar &amp; Tenses&quot;,
+    &quot;passageTitle&quot;: &quot;&quot;,
+    &quot;passage&quot;: &quot;&quot;,
+    &quot;visualType&quot;: &quot;&quot;,
+    &quot;questions&quot;: [
+      {
+        &quot;sub&quot;: &quot;Simple Present Tense&quot;,
+        &quot;q&quot;: &quot;Ramesh ______ to school every day.&quot;,
+        &quot;opts&quot;: [
+          &quot;go&quot;,
+          &quot;goes&quot;,
+          &quot;going&quot;,
+          &quot;gone&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;With singular subject &#x27;Ramesh&#x27; and routine &#x27;every day&#x27;, Simple Present verb takes &#x27;-es&#x27;: goes.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Identify Tense&quot;,
+        &quot;q&quot;: &quot;Identify the tense: She has completed her homework.&quot;,
+        &quot;opts&quot;: [
+          &quot;Simple Past&quot;,
+          &quot;Present Continuous&quot;,
+          &quot;Present Perfect&quot;,
+          &quot;Past Perfect&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;has + past participle (completed)&#x27; indicates Present Perfect Tense.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Past Continuous&quot;,
+        &quot;q&quot;: &quot;They ______ cricket when it started raining.&quot;,
+        &quot;opts&quot;: [
+          &quot;play&quot;,
+          &quot;played&quot;,
+          &quot;were playing&quot;,
+          &quot;have played&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;An ongoing past action interrupted by another past event uses Past Continuous: &#x27;were playing&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Articles&quot;,
+        &quot;q&quot;: &quot;He is ______ honest boy.&quot;,
+        &quot;opts&quot;: [
+          &quot;a&quot;,
+          &quot;an&quot;,
+          &quot;the&quot;,
+          &quot;no article&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;honest&#x27; starts with a silent &#x27;h&#x27; and a vowel sound (&#x27;o&#x27;), so &#x27;an&#x27; is used.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Prepositions&quot;,
+        &quot;q&quot;: &quot;The cat is hiding ______ the table.&quot;,
+        &quot;opts&quot;: [
+          &quot;under&quot;,
+          &quot;between&quot;,
+          &quot;above&quot;,
+          &quot;during&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;&#x27;under&#x27; shows position beneath the table.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Parts of Speech&quot;,
+        &quot;q&quot;: &quot;Identify the part of speech of &#x27;happily&#x27;: The children played happily.&quot;,
+        &quot;opts&quot;: [
+          &quot;Noun&quot;,
+          &quot;Adjective&quot;,
+          &quot;Adverb&quot;,
+          &quot;Pronoun&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;happily&#x27; modifies the verb &#x27;played&#x27;, so it is an Adverb.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Pronouns&quot;,
+        &quot;q&quot;: &quot;Rita and Sita are friends. ______ study together.&quot;,
+        &quot;opts&quot;: [
+          &quot;She&quot;,
+          &quot;They&quot;,
+          &quot;We&quot;,
+          &quot;He&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;Plural subject &#x27;Rita and Sita&#x27; is replaced by the third-person plural pronoun &#x27;They&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Subject-Verb Agreement&quot;,
+        &quot;q&quot;: &quot;Neither Ram nor Shyam ______ present yesterday.&quot;,
+        &quot;opts&quot;: [
+          &quot;are&quot;,
+          &quot;were&quot;,
+          &quot;is&quot;,
+          &quot;was&quot;
+        ],
+        &quot;ans&quot;: 3,
+        &quot;exp&quot;: &quot;&#x27;Neither...nor&#x27; with singular subjects and &#x27;yesterday&#x27; requires singular past verb &#x27;was&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Conditionals&quot;,
+        &quot;q&quot;: &quot;If I ______ a bird, I would fly in the sky.&quot;,
+        &quot;opts&quot;: [
+          &quot;am&quot;,
+          &quot;was&quot;,
+          &quot;were&quot;,
+          &quot;be&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;Imaginary/unreal conditional statements use &#x27;were&#x27; with &#x27;I&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Present Perfect&quot;,
+        &quot;q&quot;: &quot;My father ______ in Mumbai since 2015.&quot;,
+        &quot;opts&quot;: [
+          &quot;lived&quot;,
+          &quot;lives&quot;,
+          &quot;has lived&quot;,
+          &quot;living&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;Actions continuing from a past point (&#x27;since 2015&#x27;) use Present Perfect: &#x27;has lived&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Parts of Speech&quot;,
+        &quot;q&quot;: &quot;Identify the part of speech of &#x27;beautiful&#x27;: The beautiful garden attracted everyone.&quot;,
+        &quot;opts&quot;: [
+          &quot;Verb&quot;,
+          &quot;Adjective&quot;,
+          &quot;Adverb&quot;,
+          &quot;Preposition&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;beautiful&#x27; describes the noun &#x27;garden&#x27;, making it an Adjective.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Subject-Verb Agreement&quot;,
+        &quot;q&quot;: &quot;There ______ many books on the shelf.&quot;,
+        &quot;opts&quot;: [
+          &quot;is&quot;,
+          &quot;was&quot;,
+          &quot;are&quot;,
+          &quot;has&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;Plural noun &#x27;many books&#x27; requires the plural verb &#x27;are&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Degrees of Comparison&quot;,
+        &quot;q&quot;: &quot;She is taller ______ her sister.&quot;,
+        &quot;opts&quot;: [
+          &quot;from&quot;,
+          &quot;than&quot;,
+          &quot;then&quot;,
+          &quot;to&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;Comparative adjectives like &#x27;taller&#x27; are followed by &#x27;than&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Past Perfect&quot;,
+        &quot;q&quot;: &quot;The boys ______ their work before the teacher arrived.&quot;,
+        &quot;opts&quot;: [
+          &quot;finished&quot;,
+          &quot;had finished&quot;,
+          &quot;finish&quot;,
+          &quot;finishing&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The earlier of two past actions uses Past Perfect: &#x27;had finished&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Superlative Degree&quot;,
+        &quot;q&quot;: &quot;This is the ______ book I have ever read.&quot;,
+        &quot;opts&quot;: [
+          &quot;interesting&quot;,
+          &quot;more interesting&quot;,
+          &quot;most interesting&quot;,
+          &quot;interest&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;the&#x27; + superlative degree for multi-syllable adjectives uses &#x27;most interesting&#x27;.&quot;
+      }
+    ]
+  },
+  {
+    &quot;id&quot;: 2,
+    &quot;title&quot;: &quot;Quiz 02 — Grammar &amp; Usage (Part 2)&quot;,
+    &quot;topicLabel&quot;: &quot;Grammar &amp; Usage&quot;,
+    &quot;passageTitle&quot;: &quot;&quot;,
+    &quot;passage&quot;: &quot;&quot;,
+    &quot;visualType&quot;: &quot;&quot;,
+    &quot;questions&quot;: [
+      {
+        &quot;sub&quot;: &quot;Subject-Verb Agreement&quot;,
+        &quot;q&quot;: &quot;Each of the students ______ a notebook.&quot;,
+        &quot;opts&quot;: [
+          &quot;have&quot;,
+          &quot;has&quot;,
+          &quot;are&quot;,
+          &quot;were&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Each of...&#x27; is grammatically singular and takes &#x27;has&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Phrasal Verbs&quot;,
+        &quot;q&quot;: &quot;I am looking ______ my lost pen.&quot;,
+        &quot;opts&quot;: [
+          &quot;at&quot;,
+          &quot;after&quot;,
+          &quot;for&quot;,
+          &quot;upon&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;look for&#x27; means to search for something lost.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Past Perfect&quot;,
+        &quot;q&quot;: &quot;The train ______ before we reached the station.&quot;,
+        &quot;opts&quot;: [
+          &quot;leaves&quot;,
+          &quot;has left&quot;,
+          &quot;had left&quot;,
+          &quot;leaving&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;Action completed before another past action takes Past Perfect: &#x27;had left&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Question Tags&quot;,
+        &quot;q&quot;: &quot;Let us go for a walk, ______?&quot;,
+        &quot;opts&quot;: [
+          &quot;shall we&quot;,
+          &quot;will we&quot;,
+          &quot;do we&quot;,
+          &quot;are we&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;Imperative sentences beginning with &#x27;Let us&#x27; take the question tag &#x27;shall we?&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Spelling&quot;,
+        &quot;q&quot;: &quot;Choose the correct spelling.&quot;,
+        &quot;opts&quot;: [
+          &quot;Beautifull&quot;,
+          &quot;Beautifal&quot;,
+          &quot;Beautiful&quot;,
+          &quot;Beutiful&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;The correct spelling is &#x27;Beautiful&#x27; (single &#x27;l&#x27; at the end).&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Punctuation&quot;,
+        &quot;q&quot;: &quot;Choose the correct punctuation mark: What a wonderful idea ___&quot;,
+        &quot;opts&quot;: [
+          &quot;.&quot;,
+          &quot;?&quot;,
+          &quot;,&quot;,
+          &quot;!&quot;
+        ],
+        &quot;ans&quot;: 3,
+        &quot;exp&quot;: &quot;Exclamatory sentences expressing sudden wonder end with an exclamation mark (!).&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Prepositions&quot;,
+        &quot;q&quot;: &quot;He is good ______ Mathematics.&quot;,
+        &quot;opts&quot;: [
+          &quot;in&quot;,
+          &quot;at&quot;,
+          &quot;on&quot;,
+          &quot;by&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The adjective &#x27;good&#x27; is followed by &#x27;at&#x27; when referring to subjects or skills.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Similes&quot;,
+        &quot;q&quot;: &quot;The old man is as wise as a ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;fox&quot;,
+          &quot;owl&quot;,
+          &quot;lion&quot;,
+          &quot;horse&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The traditional English simile is &#x27;as wise as an owl&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;One-Word Substitution&quot;,
+        &quot;q&quot;: &quot;A person who cannot read or write is called ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Scholar&quot;,
+          &quot;Teacher&quot;,
+          &quot;Illiterate&quot;,
+          &quot;Author&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;A person unable to read or write is termed &#x27;Illiterate&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Conditionals&quot;,
+        &quot;q&quot;: &quot;Unless you work hard, you ______ succeed.&quot;,
+        &quot;opts&quot;: [
+          &quot;will&quot;,
+          &quot;will not&quot;,
+          &quot;would&quot;,
+          &quot;can&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Unless&#x27; means &#x27;if not&#x27;, so the main clause takes a negative result: &#x27;will not&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Plurals&quot;,
+        &quot;q&quot;: &quot;The plural form of Mouse is ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Mouses&quot;,
+          &quot;Mouse&quot;,
+          &quot;Mices&quot;,
+          &quot;Mice&quot;
+        ],
+        &quot;ans&quot;: 3,
+        &quot;exp&quot;: &quot;&#x27;Mouse&#x27; has an irregular plural form: &#x27;Mice&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Vocabulary in Context&quot;,
+        &quot;q&quot;: &quot;Hawking’s work is for the ______ of the entire world.&quot;,
+        &quot;opts&quot;: [
+          &quot;stroke of&quot;,
+          &quot;welfare of&quot;,
+          &quot;afraid of&quot;,
+          &quot;plenty of&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;welfare of&#x27; means well-being and benefit of humanity.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Simple Present&quot;,
+        &quot;q&quot;: &quot;My mother ______ delicious food every day.&quot;,
+        &quot;opts&quot;: [
+          &quot;cook&quot;,
+          &quot;cooks&quot;,
+          &quot;cooking&quot;,
+          &quot;cooked&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;Singular subject &#x27;My mother&#x27; with &#x27;every day&#x27; takes &#x27;cooks&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Identify Tense&quot;,
+        &quot;q&quot;: &quot;Identify the tense: They will have completed the work by Monday.&quot;,
+        &quot;opts&quot;: [
+          &quot;Simple Future&quot;,
+          &quot;Future Continuous&quot;,
+          &quot;Future Perfect&quot;,
+          &quot;Present Perfect&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;will have + past participle&#x27; indicates Future Perfect Tense.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Possessive Pronouns&quot;,
+        &quot;q&quot;: &quot;This book belongs to Rohan. It is ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;him&quot;,
+          &quot;he&quot;,
+          &quot;his&quot;,
+          &quot;himself&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;Possessive pronoun needed at the end of the sentence is &#x27;his&#x27;.&quot;
+      }
+    ]
+  },
+  {
+    &quot;id&quot;: 3,
+    &quot;title&quot;: &quot;Quiz 03 — Grammar &amp; Modals (Part 3)&quot;,
+    &quot;topicLabel&quot;: &quot;Grammar &amp; Modals&quot;,
+    &quot;passageTitle&quot;: &quot;&quot;,
+    &quot;passage&quot;: &quot;&quot;,
+    &quot;visualType&quot;: &quot;&quot;,
+    &quot;questions&quot;: [
+      {
+        &quot;sub&quot;: &quot;Prepositions&quot;,
+        &quot;q&quot;: &quot;The school is situated ______ the bank and the post office.&quot;,
+        &quot;opts&quot;: [
+          &quot;under&quot;,
+          &quot;between&quot;,
+          &quot;into&quot;,
+          &quot;across&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;between&#x27; is used when something lies in the middle of two places.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Articles&quot;,
+        &quot;q&quot;: &quot;She bought ______ umbrella yesterday.&quot;,
+        &quot;opts&quot;: [
+          &quot;a&quot;,
+          &quot;an&quot;,
+          &quot;the&quot;,
+          &quot;no article&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;umbrella&#x27; starts with a vowel sound (&#x27;uh&#x27;), so &#x27;an&#x27; is correct.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Parts of Speech&quot;,
+        &quot;q&quot;: &quot;He speaks English fluently. (Identify the part of speech of &#x27;fluently&#x27;.)&quot;,
+        &quot;opts&quot;: [
+          &quot;Adjective&quot;,
+          &quot;Noun&quot;,
+          &quot;Adverb&quot;,
+          &quot;Pronoun&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;fluently&#x27; tells how he speaks (modifies verb &#x27;speaks&#x27;), so it is an Adverb.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Past Continuous&quot;,
+        &quot;q&quot;: &quot;The baby ______ when I entered the room.&quot;,
+        &quot;opts&quot;: [
+          &quot;sleeps&quot;,
+          &quot;slept&quot;,
+          &quot;was sleeping&quot;,
+          &quot;has slept&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;Ongoing action in the past at a specific moment uses &#x27;was sleeping&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Determiners&quot;,
+        &quot;q&quot;: &quot;There is ______ milk in the glass.&quot;,
+        &quot;opts&quot;: [
+          &quot;many&quot;,
+          &quot;few&quot;,
+          &quot;some&quot;,
+          &quot;several&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;milk&#x27; is an uncountable noun, so &#x27;some&#x27; is used (many/few/several are for countable nouns).&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Subject-Verb Agreement&quot;,
+        &quot;q&quot;: &quot;Neither of the two boys ______ absent today.&quot;,
+        &quot;opts&quot;: [
+          &quot;are&quot;,
+          &quot;were&quot;,
+          &quot;is&quot;,
+          &quot;have&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;Neither of...&#x27; always takes a singular verb: &#x27;is&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Degrees of Comparison&quot;,
+        &quot;q&quot;: &quot;This road is ______ than that road.&quot;,
+        &quot;opts&quot;: [
+          &quot;wide&quot;,
+          &quot;wider&quot;,
+          &quot;widest&quot;,
+          &quot;more wide&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;Comparative degree of &#x27;wide&#x27; before &#x27;than&#x27; is &#x27;wider&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Modal Auxiliaries&quot;,
+        &quot;q&quot;: &quot;You ______ not park your vehicle here.&quot;,
+        &quot;opts&quot;: [
+          &quot;would&quot;,
+          &quot;could&quot;,
+          &quot;must&quot;,
+          &quot;might&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;must not&#x27; expresses strict prohibition or rule.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Present Continuous&quot;,
+        &quot;q&quot;: &quot;She ______ a letter now.&quot;,
+        &quot;opts&quot;: [
+          &quot;writes&quot;,
+          &quot;wrote&quot;,
+          &quot;is writing&quot;,
+          &quot;has written&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;Action happening right &#x27;now&#x27; takes Present Continuous: &#x27;is writing&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Uncountable Nouns&quot;,
+        &quot;q&quot;: &quot;The news ______ very interesting.&quot;,
+        &quot;opts&quot;: [
+          &quot;are&quot;,
+          &quot;were&quot;,
+          &quot;is&quot;,
+          &quot;have&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;news&#x27; looks plural but is singular in meaning and takes &#x27;is&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Prepositions of Time&quot;,
+        &quot;q&quot;: &quot;I have been waiting ______ two hours.&quot;,
+        &quot;opts&quot;: [
+          &quot;since&quot;,
+          &quot;for&quot;,
+          &quot;from&quot;,
+          &quot;by&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;for&#x27; is used for a duration of time (&#x27;two hours&#x27;); &#x27;since&#x27; is for a starting point.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Subject-Verb Agreement&quot;,
+        &quot;q&quot;: &quot;The teacher, along with the students, ______ going to the museum.&quot;,
+        &quot;opts&quot;: [
+          &quot;are&quot;,
+          &quot;were&quot;,
+          &quot;is&quot;,
+          &quot;have&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;When joined by &#x27;along with&#x27;, the verb agrees with the first subject (&#x27;The teacher&#x27; -&gt; singular &#x27;is&#x27;).&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Comparative Adverbs&quot;,
+        &quot;q&quot;: &quot;She sings ______ than her sister.&quot;,
+        &quot;opts&quot;: [
+          &quot;beautiful&quot;,
+          &quot;most beautifully&quot;,
+          &quot;more beautifully&quot;,
+          &quot;beauty&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;Comparative form of adverb &#x27;beautifully&#x27; is &#x27;more beautifully&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Simple Future&quot;,
+        &quot;q&quot;: &quot;We ______ visit our grandparents next week.&quot;,
+        &quot;opts&quot;: [
+          &quot;visited&quot;,
+          &quot;visiting&quot;,
+          &quot;will&quot;,
+          &quot;have&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;next week&#x27; denotes future time, requiring &#x27;will&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Uncountable Nouns&quot;,
+        &quot;q&quot;: &quot;The furniture ______ very expensive.&quot;,
+        &quot;opts&quot;: [
+          &quot;are&quot;,
+          &quot;were&quot;,
+          &quot;is&quot;,
+          &quot;have&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;furniture&#x27; is an uncountable singular noun and takes &#x27;is&#x27;.&quot;
+      }
+    ]
+  },
+  {
+    &quot;id&quot;: 4,
+    &quot;title&quot;: &quot;Quiz 04 — Prepositions &amp; Correct Sentences&quot;,
+    &quot;topicLabel&quot;: &quot;Grammar &amp; Sentences&quot;,
+    &quot;passageTitle&quot;: &quot;&quot;,
+    &quot;passage&quot;: &quot;&quot;,
+    &quot;visualType&quot;: &quot;&quot;,
+    &quot;questions&quot;: [
+      {
+        &quot;sub&quot;: &quot;Prepositions of Time&quot;,
+        &quot;q&quot;: &quot;He was born ______ 15th August.&quot;,
+        &quot;opts&quot;: [
+          &quot;at&quot;,
+          &quot;on&quot;,
+          &quot;in&quot;,
+          &quot;by&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;Specific dates like &#x27;15th August&#x27; take the preposition &#x27;on&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Fixed Prepositions&quot;,
+        &quot;q&quot;: &quot;I prefer tea ______ coffee.&quot;,
+        &quot;opts&quot;: [
+          &quot;than&quot;,
+          &quot;from&quot;,
+          &quot;to&quot;,
+          &quot;over&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;The verb &#x27;prefer&#x27; is always followed by &#x27;to&#x27;, not &#x27;than&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Spelling&quot;,
+        &quot;q&quot;: &quot;Choose the correctly spelt word.&quot;,
+        &quot;opts&quot;: [
+          &quot;Recieve&quot;,
+          &quot;Receiveing&quot;,
+          &quot;Receive&quot;,
+          &quot;Receeve&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;Rule &#x27;i before e except after c&#x27;: &#x27;Receive&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Punctuation&quot;,
+        &quot;q&quot;: &quot;Choose the correct punctuation mark: Where are you going ___&quot;,
+        &quot;opts&quot;: [
+          &quot;!&quot;,
+          &quot;,&quot;,
+          &quot;?&quot;,
+          &quot;.&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;Interrogative sentences asking a question end with a question mark (?).&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Fixed Prepositions&quot;,
+        &quot;q&quot;: &quot;She is afraid ______ dogs.&quot;,
+        &quot;opts&quot;: [
+          &quot;at&quot;,
+          &quot;with&quot;,
+          &quot;of&quot;,
+          &quot;by&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;afraid&#x27; is always followed by the preposition &#x27;of&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;One-Word Substitution&quot;,
+        &quot;q&quot;: &quot;A place where books are kept is called a ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Hospital&quot;,
+          &quot;Laboratory&quot;,
+          &quot;Library&quot;,
+          &quot;Stadium&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;A room or building containing collections of books is a &#x27;Library&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Double Comparatives&quot;,
+        &quot;q&quot;: &quot;The more you practise, the ______ you become.&quot;,
+        &quot;opts&quot;: [
+          &quot;good&quot;,
+          &quot;best&quot;,
+          &quot;better&quot;,
+          &quot;well&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;Parallel comparative structure (&#x27;The more..., the better...&#x27;).&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Simple Past&quot;,
+        &quot;q&quot;: &quot;They ______ football yesterday.&quot;,
+        &quot;opts&quot;: [
+          &quot;play&quot;,
+          &quot;plays&quot;,
+          &quot;played&quot;,
+          &quot;playing&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;yesterday&#x27; indicates Simple Past Tense: &#x27;played&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Articles&quot;,
+        &quot;q&quot;: &quot;I saw ______ elephant at the zoo.&quot;,
+        &quot;opts&quot;: [
+          &quot;a&quot;,
+          &quot;the&quot;,
+          &quot;an&quot;,
+          &quot;no article&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;elephant&#x27; begins with a vowel sound, so &#x27;an&#x27; is used.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Pronouns&quot;,
+        &quot;q&quot;: &quot;Rahul is my brother. ______ is very clever.&quot;,
+        &quot;opts&quot;: [
+          &quot;She&quot;,
+          &quot;He&quot;,
+          &quot;It&quot;,
+          &quot;They&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;Masculine singular noun &#x27;Rahul&#x27; takes &#x27;He&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Irregular Plurals&quot;,
+        &quot;q&quot;: &quot;Choose the plural of Child.&quot;,
+        &quot;opts&quot;: [
+          &quot;Childs&quot;,
+          &quot;Childes&quot;,
+          &quot;Children&quot;,
+          &quot;Childrens&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;The irregular plural of &#x27;Child&#x27; is &#x27;Children&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Prepositions&quot;,
+        &quot;q&quot;: &quot;The book is ______ the table.&quot;,
+        &quot;opts&quot;: [
+          &quot;at&quot;,
+          &quot;on&quot;,
+          &quot;from&quot;,
+          &quot;into&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;on&#x27; indicates contact with the top surface of the table.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Modal Auxiliaries&quot;,
+        &quot;q&quot;: &quot;You ______ obey your teachers.&quot;,
+        &quot;opts&quot;: [
+          &quot;might&quot;,
+          &quot;should&quot;,
+          &quot;could&quot;,
+          &quot;would&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;should&#x27; expresses moral duty and good advice.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Conjunctions&quot;,
+        &quot;q&quot;: &quot;I was tired ______ I went to bed early.&quot;,
+        &quot;opts&quot;: [
+          &quot;but&quot;,
+          &quot;or&quot;,
+          &quot;so&quot;,
+          &quot;because&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;so&#x27; introduces the result of being tired.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Choose Correct Sentence&quot;,
+        &quot;q&quot;: &quot;Choose the correct sentence.&quot;,
+        &quot;opts&quot;: [
+          &quot;He go to school.&quot;,
+          &quot;He going to school.&quot;,
+          &quot;He goes to school.&quot;,
+          &quot;He gone to school.&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;Singular subject &#x27;He&#x27; requires &#x27;goes&#x27; in Simple Present.&quot;
+      }
+    ]
+  },
+  {
+    &quot;id&quot;: 5,
+    &quot;title&quot;: &quot;Quiz 05 — Verbs, Articles &amp; Sentence Structure&quot;,
+    &quot;topicLabel&quot;: &quot;Grammar &amp; Verbs&quot;,
+    &quot;passageTitle&quot;: &quot;&quot;,
+    &quot;passage&quot;: &quot;&quot;,
+    &quot;visualType&quot;: &quot;&quot;,
+    &quot;questions&quot;: [
+      {
+        &quot;sub&quot;: &quot;Simple Past&quot;,
+        &quot;q&quot;: &quot;We ______ to Mumbai last week.&quot;,
+        &quot;opts&quot;: [
+          &quot;go&quot;,
+          &quot;goes&quot;,
+          &quot;went&quot;,
+          &quot;going&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;last week&#x27; requires Simple Past verb &#x27;went&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Articles&quot;,
+        &quot;q&quot;: &quot;______ moon shines at night.&quot;,
+        &quot;opts&quot;: [
+          &quot;A&quot;,
+          &quot;An&quot;,
+          &quot;The&quot;,
+          &quot;No article&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;Unique celestial bodies like &#x27;The moon&#x27; take the definite article &#x27;The&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Present Continuous&quot;,
+        &quot;q&quot;: &quot;They ______ watching television now.&quot;,
+        &quot;opts&quot;: [
+          &quot;is&quot;,
+          &quot;am&quot;,
+          &quot;are&quot;,
+          &quot;was&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;Plural pronoun &#x27;They&#x27; takes &#x27;are&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Simple Past&quot;,
+        &quot;q&quot;: &quot;I ______ a story yesterday.&quot;,
+        &quot;opts&quot;: [
+          &quot;read tomorrow&quot;,
+          &quot;reading&quot;,
+          &quot;read&quot;,
+          &quot;reads&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;Past form of &#x27;read&#x27; (pronounced &#x27;red&#x27;) is &#x27;read&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Present Continuous&quot;,
+        &quot;q&quot;: &quot;The boys ______ in the playground.&quot;,
+        &quot;opts&quot;: [
+          &quot;is playing&quot;,
+          &quot;plays&quot;,
+          &quot;are playing&quot;,
+          &quot;was play&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;Plural subject &#x27;The boys&#x27; takes &#x27;are playing&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Choose Correct Sentence&quot;,
+        &quot;q&quot;: &quot;Choose the correct sentence.&quot;,
+        &quot;opts&quot;: [
+          &quot;She has a red bag.&quot;,
+          &quot;She have a red bag.&quot;,
+          &quot;She having a red bag.&quot;,
+          &quot;She hads a red bag.&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;Singular subject &#x27;She&#x27; takes &#x27;has&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Simple Present&quot;,
+        &quot;q&quot;: &quot;My father ______ tea every morning.&quot;,
+        &quot;opts&quot;: [
+          &quot;drink&quot;,
+          &quot;drinks&quot;,
+          &quot;drinking&quot;,
+          &quot;drank tomorrow&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;Singular subject &#x27;My father&#x27; with habitual action takes &#x27;drinks&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Simple Past&quot;,
+        &quot;q&quot;: &quot;I ______ him at the market yesterday.&quot;,
+        &quot;opts&quot;: [
+          &quot;meet&quot;,
+          &quot;meets&quot;,
+          &quot;met&quot;,
+          &quot;meeting&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;Simple Past form of &#x27;meet&#x27; is &#x27;met&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Simple Future&quot;,
+        &quot;q&quot;: &quot;He ______ a doctor in the future.&quot;,
+        &quot;opts&quot;: [
+          &quot;is&quot;,
+          &quot;was&quot;,
+          &quot;will be&quot;,
+          &quot;were&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;in the future&#x27; requires &#x27;will be&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Choose Correct Sentence&quot;,
+        &quot;q&quot;: &quot;Choose the correct sentence.&quot;,
+        &quot;opts&quot;: [
+          &quot;They was happy.&quot;,
+          &quot;They were happy.&quot;,
+          &quot;They is happy.&quot;,
+          &quot;They be happy.&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;Plural subject &#x27;They&#x27; takes &#x27;were&#x27; in the past tense.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Countable Quantifiers&quot;,
+        &quot;q&quot;: &quot;I have ______ apples in my basket.&quot;,
+        &quot;opts&quot;: [
+          &quot;much&quot;,
+          &quot;many&quot;,
+          &quot;any water&quot;,
+          &quot;little&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;apples&#x27; is a plural countable noun, so &#x27;many&#x27; is used.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Modal Auxiliaries&quot;,
+        &quot;q&quot;: &quot;You ______ take your umbrella; it may rain.&quot;,
+        &quot;opts&quot;: [
+          &quot;should&quot;,
+          &quot;has&quot;,
+          &quot;was&quot;,
+          &quot;did&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;&#x27;should&#x27; is used to give helpful advice.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Simple Past&quot;,
+        &quot;q&quot;: &quot;My sister ______ a song at the function yesterday.&quot;,
+        &quot;opts&quot;: [
+          &quot;sing&quot;,
+          &quot;sings&quot;,
+          &quot;sang&quot;,
+          &quot;singing&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;Past tense of &#x27;sing&#x27; is &#x27;sang&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Choose Correct Sentence&quot;,
+        &quot;q&quot;: &quot;Choose the correct sentence.&quot;,
+        &quot;opts&quot;: [
+          &quot;I has completed my work.&quot;,
+          &quot;I completes my work yesterday.&quot;,
+          &quot;I have completed my work.&quot;,
+          &quot;I completing my work.&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;Pronoun &#x27;I&#x27; takes &#x27;have&#x27; in Present Perfect: &#x27;I have completed my work.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Universal Truths&quot;,
+        &quot;q&quot;: &quot;Water ______ at 100°C under standard atmospheric pressure.&quot;,
+        &quot;opts&quot;: [
+          &quot;boil&quot;,
+          &quot;boiling&quot;,
+          &quot;boils&quot;,
+          &quot;boiled tomorrow&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;Scientific facts and universal truths use Simple Present: &#x27;boils&#x27;.&quot;
+      }
+    ]
+  },
+  {
+    &quot;id&quot;: 6,
+    &quot;title&quot;: &quot;Quiz 06 — Synonyms &amp; Antonyms (Part 1)&quot;,
+    &quot;topicLabel&quot;: &quot;Vocabulary&quot;,
+    &quot;passageTitle&quot;: &quot;&quot;,
+    &quot;passage&quot;: &quot;&quot;,
+    &quot;visualType&quot;: &quot;&quot;,
+    &quot;questions&quot;: [
+      {
+        &quot;sub&quot;: &quot;Synonyms&quot;,
+        &quot;q&quot;: &quot;Choose the synonym of Rapid.&quot;,
+        &quot;opts&quot;: [
+          &quot;Slow&quot;,
+          &quot;Fast&quot;,
+          &quot;Weak&quot;,
+          &quot;Late&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Rapid&#x27; means very quick or &#x27;Fast&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Antonyms&quot;,
+        &quot;q&quot;: &quot;Choose the antonym of Ancient.&quot;,
+        &quot;opts&quot;: [
+          &quot;Old&quot;,
+          &quot;Historic&quot;,
+          &quot;Modern&quot;,
+          &quot;Past&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;Ancient&#x27; means very old; its opposite is &#x27;Modern&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Synonyms&quot;,
+        &quot;q&quot;: &quot;Choose the synonym of Brave.&quot;,
+        &quot;opts&quot;: [
+          &quot;Coward&quot;,
+          &quot;Courageous&quot;,
+          &quot;Lazy&quot;,
+          &quot;Weak&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Brave&#x27; means fearless or &#x27;Courageous&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Antonyms&quot;,
+        &quot;q&quot;: &quot;Choose the antonym of Generous.&quot;,
+        &quot;opts&quot;: [
+          &quot;Kind&quot;,
+          &quot;Helpful&quot;,
+          &quot;Selfish&quot;,
+          &quot;Friendly&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;Generous&#x27; means giving freely; its opposite is &#x27;Selfish&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Synonyms&quot;,
+        &quot;q&quot;: &quot;Choose the synonym of Tiny.&quot;,
+        &quot;opts&quot;: [
+          &quot;Huge&quot;,
+          &quot;Large&quot;,
+          &quot;Small&quot;,
+          &quot;Wide&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;Tiny&#x27; means very &#x27;Small&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Antonyms&quot;,
+        &quot;q&quot;: &quot;Choose the antonym of Victory.&quot;,
+        &quot;opts&quot;: [
+          &quot;Success&quot;,
+          &quot;Defeat&quot;,
+          &quot;Achievement&quot;,
+          &quot;Reward&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The opposite of &#x27;Victory&#x27; (winning) is &#x27;Defeat&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Synonyms&quot;,
+        &quot;q&quot;: &quot;Choose the synonym of Silent.&quot;,
+        &quot;opts&quot;: [
+          &quot;Noisy&quot;,
+          &quot;Quiet&quot;,
+          &quot;Angry&quot;,
+          &quot;Active&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Silent&#x27; means making no sound or &#x27;Quiet&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Antonyms&quot;,
+        &quot;q&quot;: &quot;Choose the antonym of Expand.&quot;,
+        &quot;opts&quot;: [
+          &quot;Increase&quot;,
+          &quot;Grow&quot;,
+          &quot;Spread&quot;,
+          &quot;Contract&quot;
+        ],
+        &quot;ans&quot;: 3,
+        &quot;exp&quot;: &quot;&#x27;Expand&#x27; means to grow larger; its opposite is &#x27;Contract&#x27; (shrink).&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Synonyms&quot;,
+        &quot;q&quot;: &quot;Choose the synonym of Assist.&quot;,
+        &quot;opts&quot;: [
+          &quot;Help&quot;,
+          &quot;Refuse&quot;,
+          &quot;Stop&quot;,
+          &quot;Harm&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;&#x27;Assist&#x27; means to &#x27;Help&#x27; or support.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Antonyms&quot;,
+        &quot;q&quot;: &quot;Choose the antonym of Accept.&quot;,
+        &quot;opts&quot;: [
+          &quot;Receive&quot;,
+          &quot;Agree&quot;,
+          &quot;Reject&quot;,
+          &quot;Welcome&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;The opposite of &#x27;Accept&#x27; is &#x27;Reject&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Synonyms&quot;,
+        &quot;q&quot;: &quot;Choose the synonym of Enormous.&quot;,
+        &quot;opts&quot;: [
+          &quot;Tiny&quot;,
+          &quot;Huge&quot;,
+          &quot;Short&quot;,
+          &quot;Weak&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Enormous&#x27; means extremely large or &#x27;Huge&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Antonyms&quot;,
+        &quot;q&quot;: &quot;Choose the antonym of Polite.&quot;,
+        &quot;opts&quot;: [
+          &quot;Gentle&quot;,
+          &quot;Kind&quot;,
+          &quot;Rude&quot;,
+          &quot;Soft&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;The opposite of &#x27;Polite&#x27; is &#x27;Rude&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Synonyms&quot;,
+        &quot;q&quot;: &quot;Choose the synonym of Wealthy.&quot;,
+        &quot;opts&quot;: [
+          &quot;Poor&quot;,
+          &quot;Weak&quot;,
+          &quot;Rich&quot;,
+          &quot;Hungry&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;Wealthy&#x27; means having a lot of money or &#x27;Rich&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Antonyms&quot;,
+        &quot;q&quot;: &quot;Choose the antonym of Permanent.&quot;,
+        &quot;opts&quot;: [
+          &quot;Lasting&quot;,
+          &quot;Temporary&quot;,
+          &quot;Stable&quot;,
+          &quot;Fixed&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The opposite of &#x27;Permanent&#x27; is &#x27;Temporary&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Synonyms&quot;,
+        &quot;q&quot;: &quot;Choose the synonym of Purchase.&quot;,
+        &quot;opts&quot;: [
+          &quot;Sell&quot;,
+          &quot;Buy&quot;,
+          &quot;Borrow&quot;,
+          &quot;Lend&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Purchase&#x27; means to &#x27;Buy&#x27;.&quot;
+      }
+    ]
+  },
+  {
+    &quot;id&quot;: 7,
+    &quot;title&quot;: &quot;Quiz 07 — Synonyms, Antonyms &amp; Meanings (Part 2)&quot;,
+    &quot;topicLabel&quot;: &quot;Vocabulary&quot;,
+    &quot;passageTitle&quot;: &quot;&quot;,
+    &quot;passage&quot;: &quot;&quot;,
+    &quot;visualType&quot;: &quot;&quot;,
+    &quot;questions&quot;: [
+      {
+        &quot;sub&quot;: &quot;Antonyms&quot;,
+        &quot;q&quot;: &quot;Choose the antonym of Freedom.&quot;,
+        &quot;opts&quot;: [
+          &quot;Liberty&quot;,
+          &quot;Independence&quot;,
+          &quot;Slavery&quot;,
+          &quot;Choice&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;The opposite of &#x27;Freedom&#x27; is &#x27;Slavery&#x27; (bondage).&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Synonyms&quot;,
+        &quot;q&quot;: &quot;Choose the synonym of Angry.&quot;,
+        &quot;opts&quot;: [
+          &quot;Calm&quot;,
+          &quot;Furious&quot;,
+          &quot;Happy&quot;,
+          &quot;Cheerful&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Furious&#x27; means extremely &#x27;Angry&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Antonyms&quot;,
+        &quot;q&quot;: &quot;Choose the antonym of Increase.&quot;,
+        &quot;opts&quot;: [
+          &quot;Grow&quot;,
+          &quot;Expand&quot;,
+          &quot;Rise&quot;,
+          &quot;Decrease&quot;
+        ],
+        &quot;ans&quot;: 3,
+        &quot;exp&quot;: &quot;The opposite of &#x27;Increase&#x27; is &#x27;Decrease&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Synonyms&quot;,
+        &quot;q&quot;: &quot;Choose the synonym of Happy.&quot;,
+        &quot;opts&quot;: [
+          &quot;Sad&quot;,
+          &quot;Angry&quot;,
+          &quot;Joyful&quot;,
+          &quot;Tired&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;Joyful&#x27; means feeling great happiness.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Antonyms&quot;,
+        &quot;q&quot;: &quot;Choose the antonym of Brave.&quot;,
+        &quot;opts&quot;: [
+          &quot;Strong&quot;,
+          &quot;Bold&quot;,
+          &quot;Cowardly&quot;,
+          &quot;Clever&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;The opposite of &#x27;Brave&#x27; is &#x27;Cowardly&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Synonyms&quot;,
+        &quot;q&quot;: &quot;Choose the synonym of Begin.&quot;,
+        &quot;opts&quot;: [
+          &quot;Finish&quot;,
+          &quot;End&quot;,
+          &quot;Start&quot;,
+          &quot;Close&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;Begin&#x27; means to &#x27;Start&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Antonyms&quot;,
+        &quot;q&quot;: &quot;Choose the antonym of Difficult.&quot;,
+        &quot;opts&quot;: [
+          &quot;Hard&quot;,
+          &quot;Easy&quot;,
+          &quot;Tough&quot;,
+          &quot;Complicated&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The opposite of &#x27;Difficult&#x27; is &#x27;Easy&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Word Meaning&quot;,
+        &quot;q&quot;: &quot;Borrow means ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Give something permanently&quot;,
+          &quot;Take something for a time and return it&quot;,
+          &quot;Throw something away&quot;,
+          &quot;Buy something&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Borrow&#x27; means taking and using something belonging to someone else with the intention of returning it.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Synonyms&quot;,
+        &quot;q&quot;: &quot;Choose the synonym of Beautiful.&quot;,
+        &quot;opts&quot;: [
+          &quot;Ugly&quot;,
+          &quot;Pretty&quot;,
+          &quot;Dirty&quot;,
+          &quot;Weak&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Pretty&#x27; is a synonym for &#x27;Beautiful&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Antonyms&quot;,
+        &quot;q&quot;: &quot;Choose the antonym of Dangerous.&quot;,
+        &quot;opts&quot;: [
+          &quot;Risky&quot;,
+          &quot;Harmful&quot;,
+          &quot;Safe&quot;,
+          &quot;Difficult&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;The opposite of &#x27;Dangerous&#x27; is &#x27;Safe&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Antonyms&quot;,
+        &quot;q&quot;: &quot;Choose the antonym of Maximum.&quot;,
+        &quot;opts&quot;: [
+          &quot;Highest&quot;,
+          &quot;Greatest&quot;,
+          &quot;Minimum&quot;,
+          &quot;More&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;The opposite of &#x27;Maximum&#x27; is &#x27;Minimum&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Synonyms&quot;,
+        &quot;q&quot;: &quot;Choose the synonym of Commence / Begin.&quot;,
+        &quot;opts&quot;: [
+          &quot;Stop&quot;,
+          &quot;Commence&quot;,
+          &quot;Close&quot;,
+          &quot;Finish&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Commence&#x27; means to begin or start.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Antonyms&quot;,
+        &quot;q&quot;: &quot;Choose the antonym of Generous (Synonym of Miserly).&quot;,
+        &quot;opts&quot;: [
+          &quot;Kind&quot;,
+          &quot;Helpful&quot;,
+          &quot;Stingy&quot;,
+          &quot;Friendly&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;Stingy&#x27; (unwilling to give or spend) is the opposite of &#x27;Generous&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;One-Word Substitution&quot;,
+        &quot;q&quot;: &quot;A person who writes poems is called a ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Painter&quot;,
+          &quot;Poet&quot;,
+          &quot;Singer&quot;,
+          &quot;Dancer&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;A writer of poetry is called a &#x27;Poet&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Synonyms&quot;,
+        &quot;q&quot;: &quot;Choose the synonym of Brilliant.&quot;,
+        &quot;opts&quot;: [
+          &quot;Dull&quot;,
+          &quot;Weak&quot;,
+          &quot;Excellent&quot;,
+          &quot;Ordinary&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;Brilliant&#x27; means exceptionally clever or &#x27;Excellent&#x27;.&quot;
+      }
+    ]
+  },
+  {
+    &quot;id&quot;: 8,
+    &quot;title&quot;: &quot;Quiz 08 — Idioms, Phrases &amp; Proverbs&quot;,
+    &quot;topicLabel&quot;: &quot;Idioms &amp; Proverbs&quot;,
+    &quot;passageTitle&quot;: &quot;&quot;,
+    &quot;passage&quot;: &quot;&quot;,
+    &quot;visualType&quot;: &quot;&quot;,
+    &quot;questions&quot;: [
+      {
+        &quot;sub&quot;: &quot;Idioms&quot;,
+        &quot;q&quot;: &quot;Choose the meaning of “A piece of cake”.&quot;,
+        &quot;opts&quot;: [
+          &quot;A difficult task&quot;,
+          &quot;An easy task&quot;,
+          &quot;A sweet dish&quot;,
+          &quot;A costly thing&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;A piece of cake&#x27; refers to something very easy to do.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Proverbs&quot;,
+        &quot;q&quot;: &quot;Choose the meaning of “Where there is a will, there is a way”.&quot;,
+        &quot;opts&quot;: [
+          &quot;Willpower helps us find a way to achieve something.&quot;,
+          &quot;We should always travel.&quot;,
+          &quot;We should never work.&quot;,
+          &quot;Roads are important.&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;Strong determination helps a person overcome obstacles and succeed.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Idioms&quot;,
+        &quot;q&quot;: &quot;Choose the meaning of “Once in a blue moon”.&quot;,
+        &quot;opts&quot;: [
+          &quot;Every day&quot;,
+          &quot;Very frequently&quot;,
+          &quot;Very rarely&quot;,
+          &quot;At night&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;Once in a blue moon&#x27; means happening very rarely.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Phrasal Verbs&quot;,
+        &quot;q&quot;: &quot;Choose the meaning of “Give up”.&quot;,
+        &quot;opts&quot;: [
+          &quot;Continue&quot;,
+          &quot;Surrender or stop trying&quot;,
+          &quot;Give away&quot;,
+          &quot;Start again&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Give up&#x27; means to stop trying or admit defeat.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Proverbs&quot;,
+        &quot;q&quot;: &quot;Choose the meaning of “Honesty is the best policy”.&quot;,
+        &quot;opts&quot;: [
+          &quot;Honesty is always a good practice.&quot;,
+          &quot;Money is important.&quot;,
+          &quot;Lies are useful.&quot;,
+          &quot;Policies are difficult.&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;Being truthful and honest is always the best course of action.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Idioms&quot;,
+        &quot;q&quot;: &quot;Choose the meaning of “Break the ice”.&quot;,
+        &quot;opts&quot;: [
+          &quot;Break something&quot;,
+          &quot;Start a conversation&quot;,
+          &quot;Become angry&quot;,
+          &quot;Stop working&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Break the ice&#x27; means to initiate conversation in a social setting.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Proverbs&quot;,
+        &quot;q&quot;: &quot;Choose the meaning of “A stitch in time saves nine”.&quot;,
+        &quot;opts&quot;: [
+          &quot;Sewing is important.&quot;,
+          &quot;Timely action prevents bigger problems.&quot;,
+          &quot;Work should be delayed.&quot;,
+          &quot;Nine stitches are enough.&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;Fixing a small problem right away prevents it from becoming much worse later.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Idioms&quot;,
+        &quot;q&quot;: &quot;Choose the meaning of “At the eleventh hour”.&quot;,
+        &quot;opts&quot;: [
+          &quot;Early in the morning&quot;,
+          &quot;At eleven o’clock&quot;,
+          &quot;At the last moment&quot;,
+          &quot;At midnight&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;At the eleventh hour&#x27; means at the latest possible moment before a deadline.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Phrasal Verbs&quot;,
+        &quot;q&quot;: &quot;Choose the meaning of “Look after”.&quot;,
+        &quot;opts&quot;: [
+          &quot;Search&quot;,
+          &quot;Look behind&quot;,
+          &quot;Take care of&quot;,
+          &quot;Ignore&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;Look after&#x27; means to take care of someone or something.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Proverbs&quot;,
+        &quot;q&quot;: &quot;Choose the meaning of “All that glitters is not gold”.&quot;,
+        &quot;opts&quot;: [
+          &quot;Gold is always shiny.&quot;,
+          &quot;Things that appear attractive may not be valuable.&quot;,
+          &quot;Gold is expensive.&quot;,
+          &quot;Everything is gold.&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;External appearance can be deceptive; not everything shiny is truly valuable.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Irregular Plurals&quot;,
+        &quot;q&quot;: &quot;One tooth, many ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;tooths&quot;,
+          &quot;toothes&quot;,
+          &quot;teeth&quot;,
+          &quot;tooth&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;Plural of &#x27;tooth&#x27; is &#x27;teeth&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;One-Word Substitution&quot;,
+        &quot;q&quot;: &quot;A person who teaches students is a ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Farmer&quot;,
+          &quot;Teacher&quot;,
+          &quot;Driver&quot;,
+          &quot;Tailor&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;A person whose profession is teaching students is a &#x27;Teacher&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Synonyms&quot;,
+        &quot;q&quot;: &quot;Choose the synonym of Quick.&quot;,
+        &quot;opts&quot;: [
+          &quot;Slow&quot;,
+          &quot;Fast&quot;,
+          &quot;Weak&quot;,
+          &quot;Late&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Quick&#x27; means &#x27;Fast&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Word Meaning&quot;,
+        &quot;q&quot;: &quot;Honest means ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Lazy&quot;,
+          &quot;Truthful&quot;,
+          &quot;Clever&quot;,
+          &quot;Angry&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Honest&#x27; means &#x27;Truthful&#x27; and sincere.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Antonyms&quot;,
+        &quot;q&quot;: &quot;Choose the opposite of Noisy.&quot;,
+        &quot;opts&quot;: [
+          &quot;Loud&quot;,
+          &quot;Quiet&quot;,
+          &quot;Busy&quot;,
+          &quot;Rough&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The opposite of &#x27;Noisy&#x27; is &#x27;Quiet&#x27;.&quot;
+      }
+    ]
+  },
+  {
+    &quot;id&quot;: 9,
+    &quot;title&quot;: &quot;Quiz 09 — Direct &amp; Indirect Speech&quot;,
+    &quot;topicLabel&quot;: &quot;Direct &amp; Indirect Speech&quot;,
+    &quot;passageTitle&quot;: &quot;&quot;,
+    &quot;passage&quot;: &quot;&quot;,
+    &quot;visualType&quot;: &quot;&quot;,
+    &quot;questions&quot;: [
+      {
+        &quot;sub&quot;: &quot;Indirect Speech&quot;,
+        &quot;q&quot;: &quot;He said, “I am happy.” (Choose the correct Indirect Speech)&quot;,
+        &quot;opts&quot;: [
+          &quot;He said that I am happy.&quot;,
+          &quot;He said that he was happy.&quot;,
+          &quot;He says that he was happy.&quot;,
+          &quot;He told that he is happy.&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;I&#x27; changes to &#x27;he&#x27; and Simple Present &#x27;am&#x27; changes to Simple Past &#x27;was&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Indirect Speech&quot;,
+        &quot;q&quot;: &quot;She said, “I will visit Pune tomorrow.”&quot;,
+        &quot;opts&quot;: [
+          &quot;She said that she would visit Pune the next day.&quot;,
+          &quot;She said that I will visit Pune tomorrow.&quot;,
+          &quot;She told she visits Pune.&quot;,
+          &quot;She said that she visited Pune tomorrow.&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;&#x27;will&#x27; becomes &#x27;would&#x27; and &#x27;tomorrow&#x27; becomes &#x27;the next day&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Imperative Speech&quot;,
+        &quot;q&quot;: &quot;The teacher said to me, “Do your homework.”&quot;,
+        &quot;opts&quot;: [
+          &quot;The teacher said that I do my homework.&quot;,
+          &quot;The teacher ordered me to do my homework.&quot;,
+          &quot;The teacher told that do homework.&quot;,
+          &quot;The teacher asked I did homework.&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;Commands take reporting verb &#x27;ordered&#x27; + infinitive &#x27;to do&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Interrogative Speech&quot;,
+        &quot;q&quot;: &quot;He said, “Where are you going?”&quot;,
+        &quot;opts&quot;: [
+          &quot;He asked where I was going.&quot;,
+          &quot;He asked where am I going.&quot;,
+          &quot;He said where I went.&quot;,
+          &quot;He asked where was I going.&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;In indirect questions, the verb comes after the subject (&#x27;where I was going&#x27;).&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Negative Imperative&quot;,
+        &quot;q&quot;: &quot;Mother said, “Don’t waste your time.”&quot;,
+        &quot;opts&quot;: [
+          &quot;Mother said not waste time.&quot;,
+          &quot;Mother told me don’t waste time.&quot;,
+          &quot;Mother advised me not to waste my time.&quot;,
+          &quot;Mother asked me waste time.&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;Don&#x27;t + verb&#x27; becomes &#x27;not to + verb&#x27; with &#x27;advised&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Interrogative Speech&quot;,
+        &quot;q&quot;: &quot;He said to me, “Can you help me?”&quot;,
+        &quot;opts&quot;: [
+          &quot;He said I can help him.&quot;,
+          &quot;He asked can I help him.&quot;,
+          &quot;He asked me if I could help him.&quot;,
+          &quot;He told me to help him.&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;Yes/No questions use &#x27;if/whether&#x27; and &#x27;can&#x27; changes to &#x27;could&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Universal Truths&quot;,
+        &quot;q&quot;: &quot;The teacher said, “The Earth revolves around the Sun.”&quot;,
+        &quot;opts&quot;: [
+          &quot;The teacher said that the Earth revolves around the Sun.&quot;,
+          &quot;The teacher said the Earth revolved around the Sun.&quot;,
+          &quot;The teacher told the Earth to revolve.&quot;,
+          &quot;The teacher said that the Sun revolves around the Earth.&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;Universal truths remain in Simple Present Tense even in Indirect Speech.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Imperative Speech&quot;,
+        &quot;q&quot;: &quot;Father said to me, “Work hard.”&quot;,
+        &quot;opts&quot;: [
+          &quot;Father said that I work hard.&quot;,
+          &quot;Father asked that I worked hard.&quot;,
+          &quot;Father advised me to work hard.&quot;,
+          &quot;Father told me working hard.&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;Advice uses &#x27;advised me to work hard&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Subject-Verb Agreement&quot;,
+        &quot;q&quot;: &quot;Neither Ram nor Shyam ______ present today.&quot;,
+        &quot;opts&quot;: [
+          &quot;are&quot;,
+          &quot;is&quot;,
+          &quot;were&quot;,
+          &quot;have&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;Singular subjects with &#x27;today&#x27; take singular present verb &#x27;is&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Simple Present&quot;,
+        &quot;q&quot;: &quot;She ______ her work before sunset.&quot;,
+        &quot;opts&quot;: [
+          &quot;finish&quot;,
+          &quot;finishes&quot;,
+          &quot;finishing&quot;,
+          &quot;finished tomorrow&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;Singular subject &#x27;She&#x27; takes &#x27;finishes&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Simple Present&quot;,
+        &quot;q&quot;: &quot;She ______ English very well.&quot;,
+        &quot;opts&quot;: [
+          &quot;speak&quot;,
+          &quot;speaking&quot;,
+          &quot;speaks&quot;,
+          &quot;spoken&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;Singular subject &#x27;She&#x27; takes &#x27;speaks&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Past Continuous&quot;,
+        &quot;q&quot;: &quot;He ______ when I called him.&quot;,
+        &quot;opts&quot;: [
+          &quot;sleeps&quot;,
+          &quot;slept&quot;,
+          &quot;was sleeping&quot;,
+          &quot;sleep&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;Ongoing action interrupted by a past call uses &#x27;was sleeping&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Present Continuous&quot;,
+        &quot;q&quot;: &quot;The baby ______ peacefully now.&quot;,
+        &quot;opts&quot;: [
+          &quot;sleep&quot;,
+          &quot;sleeps yesterday&quot;,
+          &quot;is sleeping&quot;,
+          &quot;slept tomorrow&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;now&#x27; indicates Present Continuous: &#x27;is sleeping&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Subject-Verb Agreement&quot;,
+        &quot;q&quot;: &quot;There ______ two pencils in my bag.&quot;,
+        &quot;opts&quot;: [
+          &quot;is&quot;,
+          &quot;was&quot;,
+          &quot;are&quot;,
+          &quot;has&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;Plural noun &#x27;two pencils&#x27; takes &#x27;are&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Universal Truths&quot;,
+        &quot;q&quot;: &quot;The sun ______ in the east.&quot;,
+        &quot;opts&quot;: [
+          &quot;rise&quot;,
+          &quot;rising&quot;,
+          &quot;rises&quot;,
+          &quot;rose tomorrow&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;Universal truth takes Simple Present: &#x27;rises&#x27;.&quot;
+      }
+    ]
+  },
+  {
+    &quot;id&quot;: 10,
+    &quot;title&quot;: &quot;Quiz 10 — Passage: The School Garden&quot;,
+    &quot;topicLabel&quot;: &quot;Reading Comprehension&quot;,
+    &quot;passageTitle&quot;: &quot;Read the passage carefully and choose the correct option: The School Garden&quot;,
+    &quot;passage&quot;: &quot;One Monday morning, the students of Class Seven decided to develop a small garden in their school. Their teacher, Mrs. Patil, encouraged them to work together. The school had an empty piece of land behind the library. It was full of dry leaves, plastic bags and stones.\nThe students cleaned the area and removed the unwanted materials. Some students prepared the soil, while others brought seeds of flowers and vegetables. Rohan and Sameer planted tomato and spinach seeds. Meera and Ayesha watered the plants every morning. The teacher explained that plants needed sunlight, water, air and proper care to grow.\nAfter a few weeks, tiny green plants appeared. The students were delighted to see their hard work bear fruit. They also placed a dustbin near the garden to keep the area clean. The garden attracted butterflies and birds. It made the school look beautiful and taught the students the importance of teamwork and protecting nature.\nThe students promised to take care of the garden throughout the year. They understood that even a small effort could bring a big change.&quot;,
+    &quot;visualType&quot;: &quot;&quot;,
+    &quot;questions&quot;: [
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;The students decided to develop a garden on ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Sunday morning&quot;,
+          &quot;Monday morning&quot;,
+          &quot;Saturday evening&quot;,
+          &quot;Friday afternoon&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The first sentence clearly states: &#x27;One Monday morning, the students of Class Seven decided to develop a small garden&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;Where was the empty piece of land situated?&quot;,
+        &quot;opts&quot;: [
+          &quot;Near the playground&quot;,
+          &quot;Behind the library&quot;,
+          &quot;In front of the office&quot;,
+          &quot;Beside the classroom&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The passage states: &#x27;The school had an empty piece of land behind the library.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;What did the students remove from the land?&quot;,
+        &quot;opts&quot;: [
+          &quot;Flowers and fruits&quot;,
+          &quot;Books and papers&quot;,
+          &quot;Dry leaves, plastic bags and stones&quot;,
+          &quot;Benches and tables&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;The land was full of dry leaves, plastic bags and stones, which the students removed.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;Who planted tomato and spinach seeds?&quot;,
+        &quot;opts&quot;: [
+          &quot;Meera and Ayesha&quot;,
+          &quot;Mrs. Patil and Meera&quot;,
+          &quot;Rohan and Sameer&quot;,
+          &quot;The headmaster and teacher&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;Rohan and Sameer planted tomato and spinach seeds.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;Which of the following is necessary for plants to grow?&quot;,
+        &quot;opts&quot;: [
+          &quot;Plastic&quot;,
+          &quot;Sunlight&quot;,
+          &quot;Smoke&quot;,
+          &quot;Dust&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;Mrs. Patil explained that plants need sunlight, water, air and proper care.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Antonyms in Context&quot;,
+        &quot;q&quot;: &quot;Choose the correct opposite word for &#x27;delighted&#x27;: The students were delighted to see the plants.&quot;,
+        &quot;opts&quot;: [
+          &quot;Happy&quot;,
+          &quot;Excited&quot;,
+          &quot;Sad&quot;,
+          &quot;Cheerful&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;Delighted&#x27; means very happy; its opposite is &#x27;Sad&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Idioms in Context&quot;,
+        &quot;q&quot;: &quot;Choose the correct meaning of the phrase ‘bear fruit’ in the passage.&quot;,
+        &quot;opts&quot;: [
+          &quot;To carry fruits&quot;,
+          &quot;To produce a successful result&quot;,
+          &quot;To eat fruits&quot;,
+          &quot;To throw fruits&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Bear fruit&#x27; idiomatically means to yield positive, successful results.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Grammar in Context&quot;,
+        &quot;q&quot;: &quot;Choose the correct option to complete the sentence: Meera and Ayesha ______ the plants every morning.&quot;,
+        &quot;opts&quot;: [
+          &quot;water&quot;,
+          &quot;waters&quot;,
+          &quot;watered&quot;,
+          &quot;watering&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;Plural subject &#x27;Meera and Ayesha&#x27; with &#x27;every morning&#x27; takes base verb &#x27;water&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;The garden attracted ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Lions and tigers&quot;,
+          &quot;Butterflies and birds&quot;,
+          &quot;Cats and dogs&quot;,
+          &quot;Cows and horses&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The passage notes: &#x27;The garden attracted butterflies and birds.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;The students understood that even a small effort could bring a big ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Trouble&quot;,
+          &quot;Change&quot;,
+          &quot;Noise&quot;,
+          &quot;Mistake&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;Final line: &#x27;even a small effort could bring a big change.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;Who encouraged the students of Class Seven to work together?&quot;,
+        &quot;opts&quot;: [
+          &quot;Mrs. Patil&quot;,
+          &quot;Rohan&quot;,
+          &quot;The librarian&quot;,
+          &quot;The gardener&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;&#x27;Their teacher, Mrs. Patil, encouraged them to work together.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;Who watered the plants every morning?&quot;,
+        &quot;opts&quot;: [
+          &quot;Rohan and Sameer&quot;,
+          &quot;Meera and Ayesha&quot;,
+          &quot;Only Mrs. Patil&quot;,
+          &quot;All teachers&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Meera and Ayesha watered the plants every morning.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;What did the students place near the garden to keep the area clean?&quot;,
+        &quot;opts&quot;: [
+          &quot;A signboard&quot;,
+          &quot;A dustbin&quot;,
+          &quot;A bench&quot;,
+          &quot;A fence&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;They also placed a dustbin near the garden to keep the area clean.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;What two values did developing the garden teach the students?&quot;,
+        &quot;opts&quot;: [
+          &quot;Teamwork and protecting nature&quot;,
+          &quot;Winning prizes and racing&quot;,
+          &quot;Cooking and painting&quot;,
+          &quot;Reading and writing&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;It &#x27;taught the students the importance of teamwork and protecting nature.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;How long did the students promise to take care of the garden?&quot;,
+        &quot;opts&quot;: [
+          &quot;For one week&quot;,
+          &quot;For one month&quot;,
+          &quot;Throughout the year&quot;,
+          &quot;Only during exams&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;The students promised to take care of the garden throughout the year.&#x27;&quot;
+      }
+    ]
+  },
+  {
+    &quot;id&quot;: 11,
+    &quot;title&quot;: &quot;Quiz 11 — Passage: The Honest Woodcutter&quot;,
+    &quot;topicLabel&quot;: &quot;Reading Comprehension&quot;,
+    &quot;passageTitle&quot;: &quot;Read the passage carefully and choose the correct answer: THE HONEST WOODCUTTER&quot;,
+    &quot;passage&quot;: &quot;Once upon a time, there lived a poor woodcutter in a small village. He was very honest and hardworking. Every day, he went to the forest to cut wood and sell it in the market. One day, while cutting a tree near a river, his axe slipped from his hand and fell into the water. The river was very deep, and he could not find his axe. He sat near the river and started crying. Suddenly, a fairy appeared and asked him why he was crying. She brought a golden axe and asked him if it was his. The woodcutter said, “No, it is not mine.” Then she brought a silver axe, but he refused that too. Finally, she brought his iron axe. The woodcutter happily accepted it. The fairy was pleased with his honesty and rewarded him with all three axes.&quot;,
+    &quot;visualType&quot;: &quot;&quot;,
+    &quot;questions&quot;: [
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;Where did the woodcutter live?&quot;,
+        &quot;opts&quot;: [
+          &quot;In a city&quot;,
+          &quot;In a small village&quot;,
+          &quot;Near a mountain&quot;,
+          &quot;In a palace&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Once upon a time, there lived a poor woodcutter in a small village.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;What did the woodcutter do every day?&quot;,
+        &quot;opts&quot;: [
+          &quot;He worked in a shop&quot;,
+          &quot;He caught fish&quot;,
+          &quot;He cut wood in the forest&quot;,
+          &quot;He sold vegetables&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;Every day, he went to the forest to cut wood and sell it in the market.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;Where did his axe fall?&quot;,
+        &quot;opts&quot;: [
+          &quot;In a pond&quot;,
+          &quot;In a river&quot;,
+          &quot;In a well&quot;,
+          &quot;In a lake&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;his axe slipped from his hand and fell into the water&#x27; of the river.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;Why did the woodcutter start crying?&quot;,
+        &quot;opts&quot;: [
+          &quot;He was hungry&quot;,
+          &quot;He lost his money&quot;,
+          &quot;His axe fell into the river&quot;,
+          &quot;He lost his way&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;His iron axe fell into the deep river and he could not find it.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;Who appeared before the woodcutter?&quot;,
+        &quot;opts&quot;: [
+          &quot;A king&quot;,
+          &quot;A farmer&quot;,
+          &quot;A fairy&quot;,
+          &quot;A fisherman&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;Suddenly, a fairy appeared and asked him why he was crying.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;Which axe did the fairy show him first?&quot;,
+        &quot;opts&quot;: [
+          &quot;A golden axe&quot;,
+          &quot;An iron axe&quot;,
+          &quot;A wooden axe&quot;,
+          &quot;A silver axe&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;&#x27;She brought a golden axe and asked him if it was his.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;Which axe belonged to the woodcutter?&quot;,
+        &quot;opts&quot;: [
+          &quot;Golden axe&quot;,
+          &quot;Silver axe&quot;,
+          &quot;Iron axe&quot;,
+          &quot;Copper axe&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;Finally, she brought his iron axe. The woodcutter happily accepted it.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Synonyms&quot;,
+        &quot;q&quot;: &quot;Choose the synonym of “Honest”.&quot;,
+        &quot;opts&quot;: [
+          &quot;Clever&quot;,
+          &quot;Truthful&quot;,
+          &quot;Lazy&quot;,
+          &quot;Proud&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Honest&#x27; means &#x27;Truthful&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Antonyms&quot;,
+        &quot;q&quot;: &quot;Choose the opposite of “Poor”.&quot;,
+        &quot;opts&quot;: [
+          &quot;Rich&quot;,
+          &quot;Weak&quot;,
+          &quot;Sad&quot;,
+          &quot;Hungry&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;The opposite of &#x27;Poor&#x27; is &#x27;Rich&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Moral of Story&quot;,
+        &quot;q&quot;: &quot;What lesson do we learn from the story?&quot;,
+        &quot;opts&quot;: [
+          &quot;Greed is good&quot;,
+          &quot;Money is everything&quot;,
+          &quot;Hard work is useless&quot;,
+          &quot;Honesty is the best policy&quot;
+        ],
+        &quot;ans&quot;: 3,
+        &quot;exp&quot;: &quot;The woodcutter&#x27;s truthfulness earned him all three axes: &#x27;Honesty is the best policy.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;Where did the woodcutter sell the wood he cut?&quot;,
+        &quot;opts&quot;: [
+          &quot;In the market&quot;,
+          &quot;In the forest&quot;,
+          &quot;At the river&quot;,
+          &quot;In a palace&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;He went to the forest to cut wood and sell it in the market.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;Why could the woodcutter not find his axe in the river?&quot;,
+        &quot;opts&quot;: [
+          &quot;Because the river was very deep&quot;,
+          &quot;Because it was dark&quot;,
+          &quot;Because he was asleep&quot;,
+          &quot;Because someone took it&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;&#x27;The river was very deep, and he could not find his axe.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;Which axe did the fairy bring second?&quot;,
+        &quot;opts&quot;: [
+          &quot;A golden axe&quot;,
+          &quot;A silver axe&quot;,
+          &quot;An iron axe&quot;,
+          &quot;A bronze axe&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;After the golden axe, &#x27;she brought a silver axe, but he refused that too.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;How did the fairy reward the woodcutter?&quot;,
+        &quot;opts&quot;: [
+          &quot;With gold coins&quot;,
+          &quot;With all three axes&quot;,
+          &quot;With a new house&quot;,
+          &quot;With a horse&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;The fairy was pleased with his honesty and rewarded him with all three axes.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Synonyms&quot;,
+        &quot;q&quot;: &quot;Choose the synonym of “Hardworking”.&quot;,
+        &quot;opts&quot;: [
+          &quot;Lazy&quot;,
+          &quot;Industrious / Diligent&quot;,
+          &quot;Careless&quot;,
+          &quot;Weak&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Hardworking&#x27; means diligent or industrious.&quot;
+      }
+    ]
+  },
+  {
+    &quot;id&quot;: 12,
+    &quot;title&quot;: &quot;Quiz 12 — Passage: The Clever Farmer&quot;,
+    &quot;topicLabel&quot;: &quot;Reading Comprehension&quot;,
+    &quot;passageTitle&quot;: &quot;Read the passage carefully and answer the questions: The Clever Farmer&quot;,
+    &quot;passage&quot;: &quot;Once there lived a farmer in a small village. He was very hardworking and honest. He had a small farm where he grew wheat, rice and vegetables. Every morning, he woke up early and went to his farm. He worked in the field from sunrise to sunset.\nOne year, there was very little rain in the village. All the farmers were worried about their crops. The clever farmer saved water by using it carefully. He also collected rainwater in a small pond near his farm. His crops remained green even during the dry season. Other farmers were surprised by his success. He advised them to save water and work hard. Everyone learned a valuable lesson from him.&quot;,
+    &quot;visualType&quot;: &quot;&quot;,
+    &quot;questions&quot;: [
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;Where did the farmer live?&quot;,
+        &quot;opts&quot;: [
+          &quot;In a city&quot;,
+          &quot;In a small village&quot;,
+          &quot;In a forest&quot;,
+          &quot;Near a river&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Once there lived a farmer in a small village.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;What did the farmer grow on his farm?&quot;,
+        &quot;opts&quot;: [
+          &quot;Wheat, rice and vegetables&quot;,
+          &quot;Only fruits&quot;,
+          &quot;Cotton and tea&quot;,
+          &quot;Flowers only&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;&#x27;He had a small farm where he grew wheat, rice and vegetables.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;Why were the farmers worried?&quot;,
+        &quot;opts&quot;: [
+          &quot;There was too much rain.&quot;,
+          &quot;Their animals were missing.&quot;,
+          &quot;There was very little rain.&quot;,
+          &quot;They had no houses.&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;One year, there was very little rain in the village. All the farmers were worried about their crops.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;How did the clever farmer save water?&quot;,
+        &quot;opts&quot;: [
+          &quot;By selling water&quot;,
+          &quot;By using water carefully and collecting rainwater&quot;,
+          &quot;By leaving the farm&quot;,
+          &quot;By cutting trees&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;The clever farmer saved water by using it carefully. He also collected rainwater in a small pond near his farm.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;What lesson did the other farmers learn?&quot;,
+        &quot;opts&quot;: [
+          &quot;Never work in the fields.&quot;,
+          &quot;Waste water.&quot;,
+          &quot;Work hard and save water.&quot;,
+          &quot;Leave the village.&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;He advised them to save water and work hard. Everyone learned a valuable lesson from him.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Fill in the Blanks&quot;,
+        &quot;q&quot;: &quot;The farmer was hardworking and __________.&quot;,
+        &quot;opts&quot;: [
+          &quot;honest&quot;,
+          &quot;lazy&quot;,
+          &quot;proud&quot;,
+          &quot;angry&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;From the text: &#x27;He was very hardworking and honest.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Fill in the Blanks&quot;,
+        &quot;q&quot;: &quot;He collected __________ in a small pond.&quot;,
+        &quot;opts&quot;: [
+          &quot;stones&quot;,
+          &quot;rainwater&quot;,
+          &quot;leaves&quot;,
+          &quot;sand&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;From the text: &#x27;He also collected rainwater in a small pond near his farm.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Fill in the Blanks&quot;,
+        &quot;q&quot;: &quot;His crops remained __________ during the dry season.&quot;,
+        &quot;opts&quot;: [
+          &quot;dry&quot;,
+          &quot;yellow&quot;,
+          &quot;green&quot;,
+          &quot;small&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;From the text: &#x27;His crops remained green even during the dry season.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Grammar in Context&quot;,
+        &quot;q&quot;: &quot;Choose the correct past verb: The farmer ______ in the field from sunrise to sunset.&quot;,
+        &quot;opts&quot;: [
+          &quot;work&quot;,
+          &quot;worked&quot;,
+          &quot;working&quot;,
+          &quot;works&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;Past narrative uses Simple Past verb: &#x27;worked&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Grammar in Context&quot;,
+        &quot;q&quot;: &quot;Choose the correct verb: Farmers ______ worried about their crops.&quot;,
+        &quot;opts&quot;: [
+          &quot;was&quot;,
+          &quot;were&quot;,
+          &quot;is&quot;,
+          &quot;has&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;Plural noun &#x27;Farmers&#x27; takes plural past verb &#x27;were&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Antonyms&quot;,
+        &quot;q&quot;: &quot;Write the opposite of &#x27;Small&#x27;:&quot;,
+        &quot;opts&quot;: [
+          &quot;Tiny&quot;,
+          &quot;Little&quot;,
+          &quot;Big / Large&quot;,
+          &quot;Short&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;The opposite of &#x27;Small&#x27; is &#x27;Big&#x27; or &#x27;Large&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Antonyms&quot;,
+        &quot;q&quot;: &quot;Write the opposite of &#x27;Early&#x27;:&quot;,
+        &quot;opts&quot;: [
+          &quot;Fast&quot;,
+          &quot;Late&quot;,
+          &quot;Soon&quot;,
+          &quot;Quick&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The opposite of &#x27;Early&#x27; is &#x27;Late&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Antonyms&quot;,
+        &quot;q&quot;: &quot;Write the opposite of &#x27;Hardworking&#x27;:&quot;,
+        &quot;opts&quot;: [
+          &quot;Active&quot;,
+          &quot;Lazy&quot;,
+          &quot;Clever&quot;,
+          &quot;Honest&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The opposite of &#x27;Hardworking&#x27; is &#x27;Lazy&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;How long did the farmer work in the field every day?&quot;,
+        &quot;opts&quot;: [
+          &quot;For two hours&quot;,
+          &quot;From sunrise to sunset&quot;,
+          &quot;Only at night&quot;,
+          &quot;Only in the afternoon&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;He worked in the field from sunrise to sunset.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;Where was the small pond situated?&quot;,
+        &quot;opts&quot;: [
+          &quot;Near his farm&quot;,
+          &quot;Inside his house&quot;,
+          &quot;In the city&quot;,
+          &quot;On a mountain&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;&#x27;He also collected rainwater in a small pond near his farm.&#x27;&quot;
+      }
+    ]
+  },
+  {
+    &quot;id&quot;: 13,
+    &quot;title&quot;: &quot;Quiz 13 — Passage: A Helping Hand&quot;,
+    &quot;topicLabel&quot;: &quot;Reading Comprehension&quot;,
+    &quot;passageTitle&quot;: &quot;Read the passage carefully and choose the correct option: A Helping Hand&quot;,
+    &quot;passage&quot;: &quot;One day, Rohan was walking to school when he saw an old man sitting under a tree. The old man looked tired and thirsty. Rohan went to a nearby shop and bought a bottle of water. He gave it to the old man and helped him cross the road. The old man thanked Rohan for his kindness. Rohan felt happy because he had helped someone in need. He reached school late, but his teacher appreciated his good work. The teacher told the students that helping others is a great virtue.&quot;,
+    &quot;visualType&quot;: &quot;&quot;,
+    &quot;questions&quot;: [
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;Where was Rohan going?&quot;,
+        &quot;opts&quot;: [
+          &quot;To the market&quot;,
+          &quot;To school&quot;,
+          &quot;To the park&quot;,
+          &quot;To the hospital&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;One day, Rohan was walking to school...&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;Where was the old man sitting?&quot;,
+        &quot;opts&quot;: [
+          &quot;Under a tree&quot;,
+          &quot;Near a bus&quot;,
+          &quot;Inside a shop&quot;,
+          &quot;At the school gate&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;&#x27;he saw an old man sitting under a tree.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;How did the old man look?&quot;,
+        &quot;opts&quot;: [
+          &quot;Angry and hungry&quot;,
+          &quot;Happy and excited&quot;,
+          &quot;Tired and thirsty&quot;,
+          &quot;Sad and frightened&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;The old man looked tired and thirsty.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;What did Rohan buy?&quot;,
+        &quot;opts&quot;: [
+          &quot;A packet of biscuits&quot;,
+          &quot;A bottle of water&quot;,
+          &quot;A glass of milk&quot;,
+          &quot;A bag of fruits&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Rohan went to a nearby shop and bought a bottle of water.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;What did Rohan help the old man do?&quot;,
+        &quot;opts&quot;: [
+          &quot;Go to the market&quot;,
+          &quot;Find his house&quot;,
+          &quot;Carry a bag&quot;,
+          &quot;Cross the road&quot;
+        ],
+        &quot;ans&quot;: 3,
+        &quot;exp&quot;: &quot;&#x27;He gave it to the old man and helped him cross the road.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;Why did the old man thank Rohan?&quot;,
+        &quot;opts&quot;: [
+          &quot;For giving him money&quot;,
+          &quot;For helping him&quot;,
+          &quot;For taking him to school&quot;,
+          &quot;For buying food&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;The old man thanked Rohan for his kindness&#x27; (for helping him).&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;How did Rohan feel after helping the old man?&quot;,
+        &quot;opts&quot;: [
+          &quot;Worried&quot;,
+          &quot;Afraid&quot;,
+          &quot;Happy&quot;,
+          &quot;Tired&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;Rohan felt happy because he had helped someone in need.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;Why did Rohan reach school late?&quot;,
+        &quot;opts&quot;: [
+          &quot;He missed the bus.&quot;,
+          &quot;He was playing.&quot;,
+          &quot;He was sleeping.&quot;,
+          &quot;He helped the old man.&quot;
+        ],
+        &quot;ans&quot;: 3,
+        &quot;exp&quot;: &quot;He stopped to buy water and help the old man cross the road.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;Who appreciated Rohan’s good work?&quot;,
+        &quot;opts&quot;: [
+          &quot;His friend&quot;,
+          &quot;His teacher&quot;,
+          &quot;His father&quot;,
+          &quot;His neighbour&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;his teacher appreciated his good work.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;What is the main lesson of the passage?&quot;,
+        &quot;opts&quot;: [
+          &quot;We should play every day.&quot;,
+          &quot;We should always reach school late.&quot;,
+          &quot;We should help people in need.&quot;,
+          &quot;We should buy things from shops.&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;The teacher told the students that helping others is a great virtue.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Vocabulary&quot;,
+        &quot;q&quot;: &quot;What does the word &#x27;virtue&#x27; mean in the passage?&quot;,
+        &quot;opts&quot;: [
+          &quot;A good moral quality&quot;,
+          &quot;A mistake&quot;,
+          &quot;A punishment&quot;,
+          &quot;A game&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;&#x27;Virtue&#x27; means behaviour showing high moral standards.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Vocabulary&quot;,
+        &quot;q&quot;: &quot;Choose the synonym of &#x27;appreciated&#x27;:&quot;,
+        &quot;opts&quot;: [
+          &quot;Scolded&quot;,
+          &quot;Praised / Admired&quot;,
+          &quot;Ignored&quot;,
+          &quot;Punished&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Appreciated&#x27; means recognized the full worth of and praised.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Antonyms&quot;,
+        &quot;q&quot;: &quot;Choose the opposite of &#x27;kindness&#x27;:&quot;,
+        &quot;opts&quot;: [
+          &quot;Cruelty&quot;,
+          &quot;Helpfulness&quot;,
+          &quot;Politeness&quot;,
+          &quot;Goodness&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;The opposite of &#x27;kindness&#x27; is &#x27;cruelty&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Grammar&quot;,
+        &quot;q&quot;: &quot;Identify the tense: &#x27;Rohan was walking to school.&#x27;&quot;,
+        &quot;opts&quot;: [
+          &quot;Simple Past&quot;,
+          &quot;Past Continuous&quot;,
+          &quot;Present Continuous&quot;,
+          &quot;Future Tense&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;was + verb-ing (walking)&#x27; is Past Continuous Tense.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;From where did Rohan buy the bottle of water?&quot;,
+        &quot;opts&quot;: [
+          &quot;From a nearby shop&quot;,
+          &quot;From the school canteen&quot;,
+          &quot;From a bus stop&quot;,
+          &quot;From his home&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;&#x27;Rohan went to a nearby shop and bought a bottle of water.&#x27;&quot;
+      }
+    ]
+  },
+  {
+    &quot;id&quot;: 14,
+    &quot;title&quot;: &quot;Quiz 14 — Passages: The Helpful Girl &amp; The Helpful Boy&quot;,
+    &quot;topicLabel&quot;: &quot;Reading Comprehension&quot;,
+    &quot;passageTitle&quot;: &quot;Read both short passages carefully and answer Questions 1 to 15:&quot;,
+    &quot;passage&quot;: &quot;Passage A (The Helpful Girl): Riya was a kind and hardworking girl. She lived in a small village with her parents. Every morning, she walked to school with her friends. One day, she saw an old woman carrying a heavy bag. The woman was walking slowly and looked tired. Riya went to her and offered help. She carried the bag and helped the woman reach her home. The old woman thanked Riya and blessed her. Riya felt happy because she had helped someone in need. Her teacher always taught the students that kindness is the greatest virtue.\n\nPassage B (The Helpful Boy): Aman was a kind boy. One morning, he was going to school when he saw an old man carrying a heavy bag. The old man was tired and walking slowly. Aman offered to help him. He carried the bag to the nearby bus stop. The old man thanked Aman and blessed him. Aman felt happy because he had helped someone.&quot;,
+    &quot;visualType&quot;: &quot;&quot;,
+    &quot;questions&quot;: [
+      {
+        &quot;sub&quot;: &quot;The Helpful Girl&quot;,
+        &quot;q&quot;: &quot;Where did Riya live?&quot;,
+        &quot;opts&quot;: [
+          &quot;In a city&quot;,
+          &quot;In a village&quot;,
+          &quot;In a forest&quot;,
+          &quot;Near a river&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;She lived in a small village with her parents.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;The Helpful Girl&quot;,
+        &quot;q&quot;: &quot;How did Riya go to school?&quot;,
+        &quot;opts&quot;: [
+          &quot;By bus&quot;,
+          &quot;By bicycle&quot;,
+          &quot;On foot&quot;,
+          &quot;By car&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;Every morning, she walked to school&#x27; means she went on foot.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;The Helpful Girl&quot;,
+        &quot;q&quot;: &quot;Whom did Riya see on the way?&quot;,
+        &quot;opts&quot;: [
+          &quot;A young boy&quot;,
+          &quot;A farmer&quot;,
+          &quot;An old woman&quot;,
+          &quot;A teacher&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;One day, she saw an old woman carrying a heavy bag.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;The Helpful Girl&quot;,
+        &quot;q&quot;: &quot;What was the old woman carrying?&quot;,
+        &quot;opts&quot;: [
+          &quot;A basket&quot;,
+          &quot;A heavy bag&quot;,
+          &quot;A box&quot;,
+          &quot;A bottle&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The old woman was carrying &#x27;a heavy bag&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;The Helpful Girl&quot;,
+        &quot;q&quot;: &quot;Why was the old woman walking slowly?&quot;,
+        &quot;opts&quot;: [
+          &quot;She was tired&quot;,
+          &quot;She was happy&quot;,
+          &quot;She was playing&quot;,
+          &quot;She was waiting&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;&#x27;The woman was walking slowly and looked tired.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;The Helpful Girl&quot;,
+        &quot;q&quot;: &quot;What did Riya do?&quot;,
+        &quot;opts&quot;: [
+          &quot;She ignored the woman&quot;,
+          &quot;She laughed at her&quot;,
+          &quot;She offered help&quot;,
+          &quot;She went home&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;Riya went to her and offered help.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;The Helpful Girl&quot;,
+        &quot;q&quot;: &quot;Where did Riya help the old woman reach?&quot;,
+        &quot;opts&quot;: [
+          &quot;The school&quot;,
+          &quot;The market&quot;,
+          &quot;The hospital&quot;,
+          &quot;Her home&quot;
+        ],
+        &quot;ans&quot;: 3,
+        &quot;exp&quot;: &quot;&#x27;She carried the bag and helped the woman reach her home.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;The Helpful Girl&quot;,
+        &quot;q&quot;: &quot;How did the old woman thank Riya?&quot;,
+        &quot;opts&quot;: [
+          &quot;She gave her a book&quot;,
+          &quot;She blessed her&quot;,
+          &quot;She gave her money&quot;,
+          &quot;She invited her to school&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;The old woman thanked Riya and blessed her.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;The Helpful Girl&quot;,
+        &quot;q&quot;: &quot;What is the greatest virtue according to Riya&#x27;s teacher?&quot;,
+        &quot;opts&quot;: [
+          &quot;Honesty&quot;,
+          &quot;Kindness&quot;,
+          &quot;Courage&quot;,
+          &quot;Patience&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Her teacher always taught the students that kindness is the greatest virtue.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Fill in the Blanks&quot;,
+        &quot;q&quot;: &quot;Riya lived with her __________.&quot;,
+        &quot;opts&quot;: [
+          &quot;Friends&quot;,
+          &quot;Teacher&quot;,
+          &quot;Parents&quot;,
+          &quot;Neighbours&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;She lived in a small village with her parents.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;The Helpful Boy&quot;,
+        &quot;q&quot;: &quot;What kind of boy was Aman?&quot;,
+        &quot;opts&quot;: [
+          &quot;Lazy&quot;,
+          &quot;Kind&quot;,
+          &quot;Rude&quot;,
+          &quot;Proud&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Aman was a kind boy.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;The Helpful Boy&quot;,
+        &quot;q&quot;: &quot;Where was Aman going?&quot;,
+        &quot;opts&quot;: [
+          &quot;Market&quot;,
+          &quot;Park&quot;,
+          &quot;School&quot;,
+          &quot;Hospital&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;One morning, he was going to school...&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;The Helpful Boy&quot;,
+        &quot;q&quot;: &quot;What was the old man carrying?&quot;,
+        &quot;opts&quot;: [
+          &quot;A box&quot;,
+          &quot;A basket&quot;,
+          &quot;A heavy bag&quot;,
+          &quot;A bottle&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;he saw an old man carrying a heavy bag.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;The Helpful Boy&quot;,
+        &quot;q&quot;: &quot;Where did Aman take the bag?&quot;,
+        &quot;opts&quot;: [
+          &quot;To the school&quot;,
+          &quot;To the nearby bus stop&quot;,
+          &quot;To the market&quot;,
+          &quot;To his house&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;He carried the bag to the nearby bus stop.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;The Helpful Boy&quot;,
+        &quot;q&quot;: &quot;Why did Aman feel happy?&quot;,
+        &quot;opts&quot;: [
+          &quot;He bought a toy.&quot;,
+          &quot;He won a prize.&quot;,
+          &quot;He helped someone.&quot;,
+          &quot;He went home.&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;Aman felt happy because he had helped someone.&#x27;&quot;
+      }
+    ]
+  },
+  {
+    &quot;id&quot;: 15,
+    &quot;title&quot;: &quot;Quiz 15 — Passage: A Visit to the Zoo&quot;,
+    &quot;topicLabel&quot;: &quot;Reading Comprehension&quot;,
+    &quot;passageTitle&quot;: &quot;Read the passage carefully and answer the following questions: A Visit to the Zoo&quot;,
+    &quot;passage&quot;: &quot;Last Sunday, Aman and his family visited a zoo. The weather was pleasant, and the sky was clear. They saw many animals and birds. Aman was very excited to see a lion, a tiger, and a tall giraffe. His younger sister liked the colourful parrots. They also watched monkeys jumping from one branch to another. Aman read the information boards and learned about the animals. His father told him that we should protect wildlife and keep animals safe. They returned home in the evening with happy memories.&quot;,
+    &quot;visualType&quot;: &quot;&quot;,
+    &quot;questions&quot;: [
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;When did Aman visit the zoo?&quot;,
+        &quot;opts&quot;: [
+          &quot;On Monday&quot;,
+          &quot;Last Sunday&quot;,
+          &quot;On Friday&quot;,
+          &quot;On Saturday&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Last Sunday, Aman and his family visited a zoo.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;With whom did Aman visit the zoo?&quot;,
+        &quot;opts&quot;: [
+          &quot;His friends&quot;,
+          &quot;His teacher&quot;,
+          &quot;His family&quot;,
+          &quot;His cousins&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;Aman and his family visited a zoo.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;How was the weather?&quot;,
+        &quot;opts&quot;: [
+          &quot;Rainy&quot;,
+          &quot;Stormy&quot;,
+          &quot;Pleasant&quot;,
+          &quot;Very cold&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;The weather was pleasant, and the sky was clear.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;Which animal was tall?&quot;,
+        &quot;opts&quot;: [
+          &quot;Lion&quot;,
+          &quot;Giraffe&quot;,
+          &quot;Tiger&quot;,
+          &quot;Monkey&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Aman was very excited to see a lion, a tiger, and a tall giraffe.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;Which birds did his sister like?&quot;,
+        &quot;opts&quot;: [
+          &quot;Crows&quot;,
+          &quot;Eagles&quot;,
+          &quot;Pigeons&quot;,
+          &quot;Colourful parrots&quot;
+        ],
+        &quot;ans&quot;: 3,
+        &quot;exp&quot;: &quot;&#x27;His younger sister liked the colourful parrots.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;What were the monkeys doing?&quot;,
+        &quot;opts&quot;: [
+          &quot;Sleeping&quot;,
+          &quot;Jumping from branch to branch&quot;,
+          &quot;Eating grass&quot;,
+          &quot;Swimming&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;They also watched monkeys jumping from one branch to another.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;What did Aman read?&quot;,
+        &quot;opts&quot;: [
+          &quot;Storybooks&quot;,
+          &quot;Newspapers&quot;,
+          &quot;Information boards&quot;,
+          &quot;Letters&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;Aman read the information boards and learned about the animals.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;What did Aman learn about?&quot;,
+        &quot;opts&quot;: [
+          &quot;History&quot;,
+          &quot;Animals&quot;,
+          &quot;Mathematics&quot;,
+          &quot;Computers&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;He read the boards and &#x27;learned about the animals.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;We should protect ________.&quot;,
+        &quot;opts&quot;: [
+          &quot;Buildings&quot;,
+          &quot;Wildlife&quot;,
+          &quot;Toys&quot;,
+          &quot;Roads&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;His father told him that we should protect wildlife and keep animals safe.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Antonyms&quot;,
+        &quot;q&quot;: &quot;Choose the opposite of “pleasant”.&quot;,
+        &quot;opts&quot;: [
+          &quot;Lovely&quot;,
+          &quot;Nice&quot;,
+          &quot;Unpleasant&quot;,
+          &quot;Happy&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;Adding prefix &#x27;un-&#x27; gives the opposite: &#x27;Unpleasant&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Fill in the Blanks&quot;,
+        &quot;q&quot;: &quot;Aman visited a ________ last Sunday.&quot;,
+        &quot;opts&quot;: [
+          &quot;Park&quot;,
+          &quot;Zoo&quot;,
+          &quot;Museum&quot;,
+          &quot;Beach&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;He visited a &#x27;zoo&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Fill in the Blanks&quot;,
+        &quot;q&quot;: &quot;The sky was ________.&quot;,
+        &quot;opts&quot;: [
+          &quot;Cloudy&quot;,
+          &quot;Clear&quot;,
+          &quot;Dark&quot;,
+          &quot;Stormy&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;From the text: &#x27;the sky was clear.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Fill in the Blanks&quot;,
+        &quot;q&quot;: &quot;His younger sister liked colourful ________.&quot;,
+        &quot;opts&quot;: [
+          &quot;Peacocks&quot;,
+          &quot;Parrots&quot;,
+          &quot;Sparrows&quot;,
+          &quot;Pigeons&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;She liked colourful &#x27;parrots&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Fill in the Blanks&quot;,
+        &quot;q&quot;: &quot;Monkeys were jumping from one ________ to another.&quot;,
+        &quot;opts&quot;: [
+          &quot;Roof&quot;,
+          &quot;Branch&quot;,
+          &quot;Stone&quot;,
+          &quot;Wall&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;Jumping from one &#x27;branch&#x27; to another.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Fill in the Blanks&quot;,
+        &quot;q&quot;: &quot;They returned home in the ________.&quot;,
+        &quot;opts&quot;: [
+          &quot;Morning&quot;,
+          &quot;Afternoon&quot;,
+          &quot;Evening&quot;,
+          &quot;Night&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;They returned home in the evening with happy memories.&#x27;&quot;
+      }
+    ]
+  },
+  {
+    &quot;id&quot;: 16,
+    &quot;title&quot;: &quot;Quiz 16 — Ad &amp; Passage: Environment (Go Green)&quot;,
+    &quot;topicLabel&quot;: &quot;Advertisement &amp; Passage&quot;,
+    &quot;passageTitle&quot;: &quot;Read the Advertisement &amp; Passage carefully and choose the correct option:&quot;,
+    &quot;passage&quot;: &quot;Passage: Trees are very important for our life. They give us fresh air, shade and fruits. Trees also help to reduce pollution and maintain rain. We should plant more trees and stop cutting them. Let us keep our environment green and clean.&quot;,
+    &quot;visualType&quot;: &quot;env&quot;,
+    &quot;questions&quot;: [
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;The above advertisement is for ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;A toy&quot;,
+          &quot;Environment&quot;,
+          &quot;A book&quot;,
+          &quot;A game&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The headline states: &#x27;Environment – Our Responsibility&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;What is the main message of this ad?&quot;,
+        &quot;opts&quot;: [
+          &quot;We should waste water.&quot;,
+          &quot;We should keep our environment clean.&quot;,
+          &quot;We should use more plastic.&quot;,
+          &quot;We should cut more trees.&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The ad urges us to &#x27;Go Green... Live Clean&#x27; and keep our environment clean.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;“Go Green... Live Clean...” means ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Use more plastic&quot;,
+          &quot;Keep surroundings clean&quot;,
+          &quot;Grow more trees&quot;,
+          &quot;Waste more water&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;Living clean means keeping our surroundings clean and healthy.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Vocabulary&quot;,
+        &quot;q&quot;: &quot;The word ‘pollution’ means ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Clean air&quot;,
+          &quot;Dirty air&quot;,
+          &quot;Green trees&quot;,
+          &quot;Fresh water&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Pollution&#x27; means contamination or dirty air/water/land.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Antonyms&quot;,
+        &quot;q&quot;: &quot;Choose the opposite word of ‘reduce’.&quot;,
+        &quot;opts&quot;: [
+          &quot;Decrease&quot;,
+          &quot;Increase&quot;,
+          &quot;Reuse&quot;,
+          &quot;Recycle&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The opposite of &#x27;reduce&#x27; (make smaller) is &#x27;Increase&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Sign Interpretation&quot;,
+        &quot;q&quot;: &quot;This sign (&#x27;STOP Pollution&#x27; next to dustbin) shows ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Plant trees&quot;,
+          &quot;Stop pollution&quot;,
+          &quot;Save water&quot;,
+          &quot;Keep clean&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The wooden signboard clearly says &#x27;STOP Pollution&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;We should ______ plastic bags.&quot;,
+        &quot;opts&quot;: [
+          &quot;Use&quot;,
+          &quot;Reduce&quot;,
+          &quot;Buy&quot;,
+          &quot;Throw&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;Bullet point 2 in the ad states: &#x27;Reduce Plastic&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Synonyms&quot;,
+        &quot;q&quot;: &quot;The word ‘protect’ means ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Harm&quot;,
+          &quot;Save&quot;,
+          &quot;Destroy&quot;,
+          &quot;Pollute&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Protect&#x27; means to &#x27;Save&#x27; or keep safe from harm.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;According to the ad, we should ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Keep our city clean&quot;,
+          &quot;Use more plastic&quot;,
+          &quot;Cut more trees&quot;,
+          &quot;Waste water&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;Bullet point 4 states: &#x27;Keep Your City Clean&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;The main idea of the advertisement is ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Save water&quot;,
+          &quot;Protect environment&quot;,
+          &quot;Plant trees&quot;,
+          &quot;Keep the city clean&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The bottom banner summarizes: &#x27;Let&#x27;s Protect Our Environment Today!&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;According to the passage, trees give us ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Pollution&quot;,
+          &quot;Fresh air&quot;,
+          &quot;Heat&quot;,
+          &quot;Noise&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;Passage states: &#x27;They give us fresh air, shade and fruits.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;The best title for the passage is ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Importance of Trees&quot;,
+          &quot;Save Water&quot;,
+          &quot;Keep Our City Clean&quot;,
+          &quot;Stop Pollution&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;The entire passage explains why trees are important for our life.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;How do trees help the climate according to the passage?&quot;,
+        &quot;opts&quot;: [
+          &quot;Reduce pollution and maintain rain&quot;,
+          &quot;Increase plastic&quot;,
+          &quot;Cause noise&quot;,
+          &quot;Dry up rivers&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;&#x27;Trees also help to reduce pollution and maintain rain.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;What should we stop doing according to the passage?&quot;,
+        &quot;opts&quot;: [
+          &quot;Planting trees&quot;,
+          &quot;Cutting trees&quot;,
+          &quot;Saving water&quot;,
+          &quot;Cleaning cities&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;We should plant more trees and stop cutting them.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;Which slogan appears on the green badge in the ad?&quot;,
+        &quot;opts&quot;: [
+          &quot;Green Earth Happy Earth&quot;,
+          &quot;Save Money Today&quot;,
+          &quot;Drive Fast&quot;,
+          &quot;Buy Plastic&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;The green badge says &#x27;Green Earth Happy Earth&#x27;.&quot;
+      }
+    ]
+  },
+  {
+    &quot;id&quot;: 17,
+    &quot;title&quot;: &quot;Quiz 17 — Ad &amp; Passage: Road Safety&quot;,
+    &quot;topicLabel&quot;: &quot;Advertisement &amp; Passage&quot;,
+    &quot;passageTitle&quot;: &quot;Read the Advertisement &amp; Passage carefully and choose the correct option:&quot;,
+    &quot;passage&quot;: &quot;Passage: Road safety is very important for everyone. We should obey traffic rules. Always use a zebra crossing to cross the road. We must wear a helmet while riding a bike and a seat belt while travelling in a car. Do not use mobile phone while driving. By following these rules, we can prevent accidents and keep our lives safe.&quot;,
+    &quot;visualType&quot;: &quot;road&quot;,
+    &quot;questions&quot;: [
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;The above advertisement is for ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Mobile phone&quot;,
+          &quot;Road safety&quot;,
+          &quot;Health tips&quot;,
+          &quot;School uniform&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The top headline is &#x27;Road Safety – Our Responsibility&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;What is the main message of this ad?&quot;,
+        &quot;opts&quot;: [
+          &quot;Buy a helmet&quot;,
+          &quot;Follow traffic rules&quot;,
+          &quot;Drive fast&quot;,
+          &quot;Use mobile&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The sub-headline reads: &#x27;Follow Traffic Rules Save Lives&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;“Wear Helmet” means ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Wear a cap&quot;,
+          &quot;Wear a helmet&quot;,
+          &quot;Wear shoes&quot;,
+          &quot;Wear a seat belt&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;It instructs two-wheeler riders to wear a protective helmet.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Vocabulary&quot;,
+        &quot;q&quot;: &quot;The word ‘responsibility’ means ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Freedom&quot;,
+          &quot;Duty&quot;,
+          &quot;Money&quot;,
+          &quot;Fun&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Responsibility&#x27; means moral or legal &#x27;Duty&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Antonyms&quot;,
+        &quot;q&quot;: &quot;Choose the opposite word of ‘safe’.&quot;,
+        &quot;opts&quot;: [
+          &quot;Secure&quot;,
+          &quot;Dangerous&quot;,
+          &quot;Healthy&quot;,
+          &quot;Careful&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The opposite of &#x27;safe&#x27; is &#x27;Dangerous&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Visual Identification&quot;,
+        &quot;q&quot;: &quot;This person shown in uniform with a stop hand gesture is a ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Teacher&quot;,
+          &quot;Police officer&quot;,
+          &quot;Driver&quot;,
+          &quot;Doctor&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The uniform and traffic gesture depict a traffic &#x27;Police officer&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;We should ______ rules.&quot;,
+        &quot;opts&quot;: [
+          &quot;Break&quot;,
+          &quot;Follow&quot;,
+          &quot;Ignore&quot;,
+          &quot;Hide&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;We should always &#x27;Follow&#x27; traffic rules.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Sign Interpretation&quot;,
+        &quot;q&quot;: &quot;The sign ‘STOP ACCIDENTS’ tells us to ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Drive fast&quot;,
+          &quot;Stop accidents&quot;,
+          &quot;Use mobile&quot;,
+          &quot;Wear shoes&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The octagonal red sign clearly warns to &#x27;Stop accidents&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;According to the ad, we should use ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Seat belt&quot;,
+          &quot;Headphones&quot;,
+          &quot;Umbrella&quot;,
+          &quot;Bag&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;Bullet point 2 states: &#x27;Use Seat Belt&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;The main idea of the advertisement is ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;To buy a bike&quot;,
+          &quot;To follow traffic rules&quot;,
+          &quot;To wear shoes&quot;,
+          &quot;To use mobile&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The ad promotes following traffic rules to save lives.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;Where should we always cross the road?&quot;,
+        &quot;opts&quot;: [
+          &quot;Anywhere on the highway&quot;,
+          &quot;At a zebra crossing&quot;,
+          &quot;Behind a bus&quot;,
+          &quot;While running&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Always use a zebra crossing to cross the road.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;When must we wear a seat belt?&quot;,
+        &quot;opts&quot;: [
+          &quot;While riding a bicycle&quot;,
+          &quot;While travelling in a car&quot;,
+          &quot;While walking on footpath&quot;,
+          &quot;While sleeping&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;and a seat belt while travelling in a car.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;What should we NOT use while driving?&quot;,
+        &quot;opts&quot;: [
+          &quot;Seat belt&quot;,
+          &quot;Mobile phone&quot;,
+          &quot;Rear-view mirror&quot;,
+          &quot;Indicators&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Do not use mobile phone while driving.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;How can we prevent accidents and keep our lives safe?&quot;,
+        &quot;opts&quot;: [
+          &quot;By driving fast&quot;,
+          &quot;By following traffic rules&quot;,
+          &quot;By ignoring signs&quot;,
+          &quot;By using phones&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;By following these rules, we can prevent accidents and keep our lives safe.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;Which rule is mentioned about vehicle speed in the ad?&quot;,
+        &quot;opts&quot;: [
+          &quot;Follow Speed Limit&quot;,
+          &quot;Drive Without Brakes&quot;,
+          &quot;Race on Roads&quot;,
+          &quot;No Speed Limit&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;Bullet point 4 states: &#x27;Follow Speed Limit&#x27;.&quot;
+      }
+    ]
+  },
+  {
+    &quot;id&quot;: 18,
+    &quot;title&quot;: &quot;Quiz 18 — Ad &amp; Passage: Healthy Food – Healthy Life&quot;,
+    &quot;topicLabel&quot;: &quot;Advertisement &amp; Passage&quot;,
+    &quot;passageTitle&quot;: &quot;Read the Advertisement &amp; Passage carefully and choose the correct option:&quot;,
+    &quot;passage&quot;: &quot;Passage: Healthy food keeps us strong and active. Fruits and vegetables are full of vitamins. Milk gives us strong bones. We should avoid junk food like chips and burgers. Drinking clean water also keeps us healthy. A healthy body helps us to study better and play happily.&quot;,
+    &quot;visualType&quot;: &quot;food&quot;,
+    &quot;questions&quot;: [
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;The above advertisement is for ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Junk food&quot;,
+          &quot;Healthy food&quot;,
+          &quot;Soft drink&quot;,
+          &quot;Biscuits&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The headline reads: &#x27;Healthy Food – Healthy Life&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;What is special about this ad?&quot;,
+        &quot;opts&quot;: [
+          &quot;It tells us to eat fruits.&quot;,
+          &quot;It sells a toy.&quot;,
+          &quot;It gives a game.&quot;,
+          &quot;It asks for money.&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;It encourages eating &#x27;Fresh Fruits and Vegetables&#x27; for good health.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;“Eat Right... Feel Bright...” means ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Eat badly, feel weak.&quot;,
+          &quot;Eat healthy, feel good.&quot;,
+          &quot;Eat more junk food.&quot;,
+          &quot;Eat less food.&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;Eating nutritious food makes us feel energetic and bright.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Vocabulary&quot;,
+        &quot;q&quot;: &quot;The word ‘junk’ in junk food means ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Healthy&quot;,
+          &quot;Unhealthy&quot;,
+          &quot;Delicious&quot;,
+          &quot;Fresh&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Junk&#x27; food refers to unhealthy, low-nutrition food.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Antonyms&quot;,
+        &quot;q&quot;: &quot;Choose the opposite word of ‘avoid’.&quot;,
+        &quot;opts&quot;: [
+          &quot;Skip&quot;,
+          &quot;Follow&quot;,
+          &quot;Ignore&quot;,
+          &quot;Reject&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;Among the choices, &#x27;Follow&#x27; (accept/pursue) contrasts with &#x27;avoid&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;This ad suggests us to ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Eat junk food&quot;,
+          &quot;Drink water&quot;,
+          &quot;Play games&quot;,
+          &quot;Sleep more&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;Bullet point 4 states: &#x27;Drink Enough Water&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;We should ______ fruits and vegetables.&quot;,
+        &quot;opts&quot;: [
+          &quot;Buy&quot;,
+          &quot;Eat&quot;,
+          &quot;Throw&quot;,
+          &quot;Hide&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;We should eat fresh fruits and vegetables daily.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Sign Interpretation&quot;,
+        &quot;q&quot;: &quot;The &#x27;No Burger/Fries&#x27; sign tells us to ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Eat junk food&quot;,
+          &quot;Avoid junk food / Eat healthy food&quot;,
+          &quot;Drink soda&quot;,
+          &quot;Buy burgers&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The red prohibition circle over burger and fries warns against junk food.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;According to the ad, milk is ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Bad for health&quot;,
+          &quot;Good for health&quot;,
+          &quot;Expensive&quot;,
+          &quot;Harmful&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The ad recommends &#x27;Milk and Milk Products&#x27; as good for health.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;The main idea of the advertisement is ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;To eat healthy food&quot;,
+          &quot;To play more games&quot;,
+          &quot;To buy junk food&quot;,
+          &quot;To drink soda&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;The slogan &#x27;Healthy Food Today – A Stronger Tomorrow&#x27; promotes eating healthy food.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;According to the passage, healthy food is ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Unhealthy&quot;,
+          &quot;Nutritious&quot;,
+          &quot;Expensive&quot;,
+          &quot;Tasteless&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;Healthy food is nutritious and keeps us strong and active.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;The main idea of the passage is ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Junk food is tasty&quot;,
+          &quot;Healthy food helps us&quot;,
+          &quot;Milk is costly&quot;,
+          &quot;Fruits are difficult to eat&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The passage explains how healthy food keeps our body strong and helps us study and play.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;What are fruits and vegetables full of?&quot;,
+        &quot;opts&quot;: [
+          &quot;Vitamins&quot;,
+          &quot;Oil&quot;,
+          &quot;Sugar&quot;,
+          &quot;Salt&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;&#x27;Fruits and vegetables are full of vitamins.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;What gives us strong bones?&quot;,
+        &quot;opts&quot;: [
+          &quot;Chips&quot;,
+          &quot;Milk&quot;,
+          &quot;Burgers&quot;,
+          &quot;Soda&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Milk gives us strong bones.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;How does a healthy body help students?&quot;,
+        &quot;opts&quot;: [
+          &quot;To study better and play happily&quot;,
+          &quot;To sleep all day&quot;,
+          &quot;To eat more chips&quot;,
+          &quot;To feel tired&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;&#x27;A healthy body helps us to study better and play happily.&#x27;&quot;
+      }
+    ]
+  },
+  {
+    &quot;id&quot;: 19,
+    &quot;title&quot;: &quot;Quiz 19 — Ad &amp; Passage: Water is Life (Save Water)&quot;,
+    &quot;topicLabel&quot;: &quot;Advertisement &amp; Passage&quot;,
+    &quot;passageTitle&quot;: &quot;Read the Advertisement &amp; Passage carefully and choose the correct option:&quot;,
+    &quot;passage&quot;: &quot;Passage: Trees are very important for our life. They give us fresh air, shade and fruits. Trees also help to reduce pollution and maintain rain. We should plant more trees and stop cutting them. Let us keep our environment green and clean.&quot;,
+    &quot;visualType&quot;: &quot;water&quot;,
+    &quot;questions&quot;: [
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;The above advertisement is for ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Soap&quot;,
+          &quot;Water&quot;,
+          &quot;Newspaper&quot;,
+          &quot;School Bag&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The headline is &#x27;Water is Life&#x27; and &#x27;Save Water Save Life&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;What is special about this advertisement?&quot;,
+        &quot;opts&quot;: [
+          &quot;It is about water.&quot;,
+          &quot;It is about food.&quot;,
+          &quot;It is about books.&quot;,
+          &quot;It is about games.&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;The advertisement spreads awareness about conserving water.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;“Save Water – Save Life” means ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Waste water&quot;,
+          &quot;Save water for life&quot;,
+          &quot;Use more water&quot;,
+          &quot;Keep water dirty&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;Saving water ensures life continues on Earth.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Vocabulary&quot;,
+        &quot;q&quot;: &quot;The word ‘wise’ in &#x27;Use water wisely&#x27; means ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Foolish&quot;,
+          &quot;Careful&quot;,
+          &quot;Happy&quot;,
+          &quot;Lazy&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Wisely&#x27; means sensibly and &#x27;Careful&#x27;ly without waste.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Antonyms&quot;,
+        &quot;q&quot;: &quot;Choose the opposite word of ‘turn off’.&quot;,
+        &quot;opts&quot;: [
+          &quot;On (Turn on)&quot;,
+          &quot;Start&quot;,
+          &quot;Close&quot;,
+          &quot;Open&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;The opposite of &#x27;turn off&#x27; (a tap/switch) is &#x27;turn on&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;This water bottle graphic reminds us to ______ water.&quot;,
+        &quot;opts&quot;: [
+          &quot;Drink&quot;,
+          &quot;Save&quot;,
+          &quot;Waste&quot;,
+          &quot;Buy&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The label on the bottle says &#x27;Save Water&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;We should ______ water.&quot;,
+        &quot;opts&quot;: [
+          &quot;Waste&quot;,
+          &quot;Save&quot;,
+          &quot;Pollute&quot;,
+          &quot;Hide&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;We must &#x27;Save&#x27; water.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;The earth will be healthy if we ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Save water&quot;,
+          &quot;Waste water&quot;,
+          &quot;Throw garbage&quot;,
+          &quot;Cut trees&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;Bullet point 4 says: &#x27;Keep our planet healthy&#x27; by saving water.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;According to the advertisement, every drop of water ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;is important&quot;,
+          &quot;is useless&quot;,
+          &quot;is dirty&quot;,
+          &quot;is costly&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;The slogan states: &#x27;Every Drop Counts...&#x27; meaning every drop is important.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;The main idea of the advertisement is ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;To save water&quot;,
+          &quot;To buy a bottle&quot;,
+          &quot;To plant trees&quot;,
+          &quot;To use electricity&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;The central theme is &#x27;Save Water – Save Earth&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;According to the passage, trees give us ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Money&quot;,
+          &quot;Fresh air&quot;,
+          &quot;Games&quot;,
+          &quot;Books&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;They give us fresh air, shade and fruits.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;The best title for this passage is ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Save Water&quot;,
+          &quot;Plant Trees&quot;,
+          &quot;Read Books&quot;,
+          &quot;Play Games&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The passage emphasizes planting and protecting trees.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;What should we do with the tap when not in use?&quot;,
+        &quot;opts&quot;: [
+          &quot;Turn off the tap&quot;,
+          &quot;Leave it running&quot;,
+          &quot;Break the tap&quot;,
+          &quot;Ignore it&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;Bullet point 2 states: &#x27;Turn off the tap.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;What pledge does the passage ask us to take?&quot;,
+        &quot;opts&quot;: [
+          &quot;Let us take a pledge to plant trees.&quot;,
+          &quot;Let us buy toys.&quot;,
+          &quot;Let us cut forests.&quot;,
+          &quot;Let us waste paper.&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;Last sentence: &#x27;Let us take a pledge to plant trees.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;How do trees help keep our Earth green?&quot;,
+        &quot;opts&quot;: [
+          &quot;By reducing pollution and maintaining rain&quot;,
+          &quot;By increasing smoke&quot;,
+          &quot;By blocking sunlight&quot;,
+          &quot;By wasting water&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;Trees reduce pollution and maintain rainfall.&quot;
+      }
+    ]
+  },
+  {
+    &quot;id&quot;: 20,
+    &quot;title&quot;: &quot;Quiz 20 — Ad &amp; Passage: Public Library + Grand Revision&quot;,
+    &quot;topicLabel&quot;: &quot;Advertisement &amp; Revision&quot;,
+    &quot;passageTitle&quot;: &quot;Read the Advertisement &amp; Passage carefully and choose the correct option:&quot;,
+    &quot;passage&quot;: &quot;Passage: Books are our best friends. They give us knowledge, good ideas and help us in our studies. We should read books regularly.&quot;,
+    &quot;visualType&quot;: &quot;library&quot;,
+    &quot;questions&quot;: [
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;The above advertisement is for ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Hospital&quot;,
+          &quot;Library&quot;,
+          &quot;School&quot;,
+          &quot;Park&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The banner reads: &#x27;Our Library – For a Better Future&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;What is special about this library?&quot;,
+        &quot;opts&quot;: [
+          &quot;It is free.&quot;,
+          &quot;It is noisy.&quot;,
+          &quot;It is costly.&quot;,
+          &quot;It has no books.&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;Bullet point 1 states: &#x27;Free Reading Room&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;“Read • Learn • Grow” means ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Read and sleep&quot;,
+          &quot;Read and study&quot;,
+          &quot;Read and play&quot;,
+          &quot;Read and eat&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;Reading helps us study, learn new things, and grow intellectually.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Synonyms&quot;,
+        &quot;q&quot;: &quot;The word ‘quiet’ means ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Noisy&quot;,
+          &quot;Silent&quot;,
+          &quot;Busy&quot;,
+          &quot;Large&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;Quiet&#x27; means peaceful and &#x27;Silent&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Antonyms&quot;,
+        &quot;q&quot;: &quot;Choose the opposite word of ‘new’.&quot;,
+        &quot;opts&quot;: [
+          &quot;Fresh&quot;,
+          &quot;Old&quot;,
+          &quot;Clean&quot;,
+          &quot;Small&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The opposite of &#x27;new&#x27; is &#x27;Old&#x27;.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;This library is very ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Crowded&quot;,
+          &quot;Helpful&quot;,
+          &quot;Dirty&quot;,
+          &quot;Expensive&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;A free, quiet, clean library with new books is very &#x27;Helpful&#x27; for students.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;We should ______ books.&quot;,
+        &quot;opts&quot;: [
+          &quot;Tear&quot;,
+          &quot;Read&quot;,
+          &quot;Hide&quot;,
+          &quot;Throw&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;We should &#x27;Read&#x27; books regularly.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Advertisement&quot;,
+        &quot;q&quot;: &quot;The library is open ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;Daily&quot;,
+          &quot;Weekly&quot;,
+          &quot;Monthly&quot;,
+          &quot;Yearly&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;Bullet point 4 states: &#x27;Open All Days&#x27; (Daily).&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;According to the passage, books give us ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;money&quot;,
+          &quot;knowledge&quot;,
+          &quot;games&quot;,
+          &quot;food&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;&#x27;They give us knowledge, good ideas and help us in our studies.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage Comprehension&quot;,
+        &quot;q&quot;: &quot;The main idea of the passage is ______.&quot;,
+        &quot;opts&quot;: [
+          &quot;A story about a boy&quot;,
+          &quot;The importance of books&quot;,
+          &quot;A game for children&quot;,
+          &quot;A visit to a library&quot;
+        ],
+        &quot;ans&quot;: 1,
+        &quot;exp&quot;: &quot;The passage highlights why books are our best friends.&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage 3: Museum&quot;,
+        &quot;q&quot;: &quot;Last Sunday, Neha and her family visited a museum. What interested Neha the most?&quot;,
+        &quot;opts&quot;: [
+          &quot;Paintings&quot;,
+          &quot;Sculptures&quot;,
+          &quot;Weapons&quot;,
+          &quot;Coins&quot;
+        ],
+        &quot;ans&quot;: 3,
+        &quot;exp&quot;: &quot;From Passage 3 (A Visit to the Museum): &#x27;Neha was especially interested in the coins.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage 3: Museum&quot;,
+        &quot;q&quot;: &quot;Who explained the history of the objects at the museum?&quot;,
+        &quot;opts&quot;: [
+          &quot;Neha&quot;,
+          &quot;Her father&quot;,
+          &quot;The guide&quot;,
+          &quot;The driver&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;The guide explained the history of many objects.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage 5: Clever Crow&quot;,
+        &quot;q&quot;: &quot;Why could the thirsty crow not drink the water from the pot at first?&quot;,
+        &quot;opts&quot;: [
+          &quot;The water was dirty.&quot;,
+          &quot;The pot was broken.&quot;,
+          &quot;The water was too low.&quot;,
+          &quot;The pot was empty.&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;The water was too low for the crow to reach.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Passage 5: Clever Crow&quot;,
+        &quot;q&quot;: &quot;What happened when the crow dropped small stones into the pot?&quot;,
+        &quot;opts&quot;: [
+          &quot;The pot broke.&quot;,
+          &quot;The water disappeared.&quot;,
+          &quot;The water level rose.&quot;,
+          &quot;The crow flew away.&quot;
+        ],
+        &quot;ans&quot;: 2,
+        &quot;exp&quot;: &quot;&#x27;It dropped the stones into the pot one by one. The water level rose, and the crow drank the water happily.&#x27;&quot;
+      },
+      {
+        &quot;sub&quot;: &quot;Proverbs&quot;,
+        &quot;q&quot;: &quot;What is the famous slogan on the yellow ribbon of the Library ad?&quot;,
+        &quot;opts&quot;: [
+          &quot;Knowledge is Power&quot;,
+          &quot;Time is Money&quot;,
+          &quot;Health is Wealth&quot;,
+          &quot;Unity is Strength&quot;
+        ],
+        &quot;ans&quot;: 0,
+        &quot;exp&quot;: &quot;The yellow ribbon states: &#x27;Knowledge is Power&#x27;.&quot;
+      }
+    ]
+  }
+];
+
     // Catalog Configuration matching exact metadata of each original file
     const PORTAL_CATALOG = {
       &quot;4th&quot;: {
@@ -10118,6 +14038,24 @@
             kind: &quot;intelligence&quot;,
             models: SEVENTH_INTELLIGENCE_MODELS
           },
+          &quot;english&quot;: {
+            id: &quot;english&quot;,
+            name: &quot;انگریزی (English)&quot;,
+            shortName: &quot;ساتویں جماعت — انگریزی (English)&quot;,
+            icon: &quot;🔤&quot;,
+            themeClass: &quot;theme-navy&quot;,
+            badgeText: &quot;🎓 جماعت ہفتم (7th Standard) اسکالرشپ امتحان 2027 — مضمون: انگریزی (English)&quot;,
+            bannerTitle: &quot;ساتویں جماعت اسکالرشپ امتحان 2027 — انگریزی پریکٹس کوئز (20 Quizzes × 15 MCQs)&quot;,
+            teacherText: &quot;👨‍🏫 تیار کردہ : محمد ارشد جمیل محمد شبیر (صدر مدرس)&quot;,
+            schoolText: &quot;🏫 اسکول : ضلع پریشد اپر پرائمری اردو اسکول پتھروٹ، پنچایت سمیتی اچلپور&quot;,
+            schoolPlain: &quot;ضلع پریشد اپر پرائمری اردو اسکول پتھروٹ، پنچایت سمیتی اچلپور&quot;,
+            teacherPlain: &quot;تیار کردہ : محمد ارشد جمیل محمد شبیر (صدر مدرس)&quot;,
+            dashboardHeading: &quot;🔤 ساتویں جماعت انگریزی (English): 20 پریکٹس کوئز (ہر کوئز میں 15 سوالات اور 4 آپشنز — کامیابی: 9 / 15)&quot;,
+            subjectCountBadge: &quot;20 کوئز (300 سوالات)&quot;,
+            subjectDesc: &quot;Grammar, Tenses, Synonyms &amp; Antonyms, Idioms, Direct-Indirect Speech, Passages &amp; Advertisements&quot;,
+            kind: &quot;english&quot;,
+            models: SEVENTH_ENGLISH_MODELS
+          },
         }
       }
     };
@@ -10178,6 +14116,151 @@
       } catch (e) {
         document.getElementById(&quot;visitorCounterVal&quot;).textContent = &quot;4,521&quot;;
       }
+    }
+
+
+    // ========================================================================
+    // WEB AUDIO API — BACKGROUND MUSIC &amp; RESULT FANFARE
+    // ========================================================================
+    let portalAudioCtx = null;
+    let portalMusicOn = false;
+    let portalMusicTimer = null;
+    let portalNoteIdx = 0;
+
+    function ensurePortalAudio() {
+      if (!portalAudioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) portalAudioCtx = new AC();
+      }
+      if (portalAudioCtx &amp;&amp; portalAudioCtx.state === &quot;suspended&quot;) {
+        portalAudioCtx.resume();
+      }
+    }
+
+    function playPortalTone(freq, dur, type = &quot;sine&quot;, vol = 0.06, delay = 0) {
+      if (!portalAudioCtx) return;
+      const now = portalAudioCtx.currentTime + delay;
+      const osc = portalAudioCtx.createOscillator();
+      const gain = portalAudioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(vol, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.connect(gain);
+      gain.connect(portalAudioCtx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    }
+
+    function togglePortalMusic() {
+      ensurePortalAudio();
+      const btn = document.getElementById(&quot;portalBgMusicBtn&quot;);
+      if (portalMusicOn) {
+        portalMusicOn = false;
+        clearInterval(portalMusicTimer);
+        btn.textContent = &quot;🎵 میوزک (Music): OFF&quot;;
+        btn.classList.remove(&quot;playing&quot;);
+      } else {
+        portalMusicOn = true;
+        btn.textContent = &quot;🎶 میوزک (Music): ON&quot;;
+        btn.classList.add(&quot;playing&quot;);
+        const notes = [261.63, 329.63, 392.00, 523.25, 440.00, 392.00, 329.63, 293.66];
+        portalNoteIdx = 0;
+        playPortalTone(notes[0], 0.55, &quot;sine&quot;, 0.045);
+        portalMusicTimer = setInterval(() =&gt; {
+          if (!portalMusicOn) return;
+          portalNoteIdx = (portalNoteIdx + 1) % notes.length;
+          playPortalTone(notes[portalNoteIdx], 0.55, &quot;sine&quot;, 0.045);
+        }, 650);
+      }
+    }
+
+    function playPortalPassSound() {
+      ensurePortalAudio();
+      playPortalTone(523.25, 0.22, &quot;triangle&quot;, 0.11, 0.00);
+      playPortalTone(659.25, 0.22, &quot;triangle&quot;, 0.11, 0.16);
+      playPortalTone(783.99, 0.22, &quot;triangle&quot;, 0.11, 0.32);
+      playPortalTone(1046.50, 0.50, &quot;triangle&quot;, 0.13, 0.48);
+    }
+
+    function playPortalRetrySound() {
+      ensurePortalAudio();
+      playPortalTone(392.00, 0.24, &quot;sine&quot;, 0.09, 0.00);
+      playPortalTone(329.63, 0.38, &quot;sine&quot;, 0.09, 0.22);
+    }
+
+    function buildEnglishAdPosterHtml(visualType) {
+      if (!visualType) return &quot;&quot;;
+      if (visualType === &quot;env&quot;) {
+        return `&lt;div class=&quot;ad-poster-card&quot;&gt;
+          &lt;div class=&quot;ad-poster-header&quot;&gt;🌍 Environment – Our Responsibility | Go Green... Live Clean...&lt;/div&gt;
+          &lt;div class=&quot;ad-poster-grid&quot;&gt;
+            &lt;ul class=&quot;ad-bullets&quot;&gt;&lt;li&gt;Plant More Trees&lt;/li&gt;&lt;li&gt;Reduce Plastic&lt;/li&gt;&lt;li&gt;Save Water&lt;/li&gt;&lt;li&gt;Keep Your City Clean&lt;/li&gt;&lt;/ul&gt;
+            &lt;div style=&quot;text-align:center; background:#fff; padding:10px; border-radius:10px; border:2px solid #16a34a;&quot;&gt;
+              &lt;div style=&quot;font-size:1.7rem;&quot;&gt;🌱🌍🗑️&lt;/div&gt;
+              &lt;div style=&quot;font-weight:700; color:#15803d;&quot;&gt;Green Earth • Happy Earth&lt;/div&gt;
+              &lt;div style=&quot;display:inline-block; margin-top:4px; background:#dc2626; color:#fff; padding:2px 10px; border-radius:6px; font-weight:700; font-size:0.82rem;&quot;&gt;🛑 STOP Pollution&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;ad-badge-strip&quot;&gt;&lt;span&gt;🌿 Let&#x27;s Protect Our Environment Today!&lt;/span&gt;&lt;span&gt;♻️ Say No to Plastic Bags&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;`;
+      }
+      if (visualType === &quot;road&quot;) {
+        return `&lt;div class=&quot;ad-poster-card&quot;&gt;
+          &lt;div class=&quot;ad-poster-header&quot;&gt;🚦 Road Safety – Our Responsibility | Follow Traffic Rules, Save Lives&lt;/div&gt;
+          &lt;div class=&quot;ad-poster-grid&quot;&gt;
+            &lt;ul class=&quot;ad-bullets&quot;&gt;&lt;li&gt;Wear Helmet&lt;/li&gt;&lt;li&gt;Use Seat Belt&lt;/li&gt;&lt;li&gt;Do Not Use Mobile&lt;/li&gt;&lt;li&gt;Follow Speed Limit&lt;/li&gt;&lt;/ul&gt;
+            &lt;div style=&quot;text-align:center; background:#fff; padding:10px; border-radius:10px; border:2px solid #dc2626;&quot;&gt;
+              &lt;div style=&quot;font-size:1.7rem;&quot;&gt;👮‍♂️⛑️🪖&lt;/div&gt;
+              &lt;div style=&quot;font-weight:700; color:#1e3a8a;&quot;&gt;Traffic Police Officer&lt;/div&gt;
+              &lt;div style=&quot;display:inline-block; margin-top:4px; background:#dc2626; color:#fff; padding:2px 10px; border-radius:6px; font-weight:700; font-size:0.82rem;&quot;&gt;🛑 STOP ACCIDENTS&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;ad-badge-strip&quot;&gt;&lt;span&gt;🚸 Safe Road – Happy Life&lt;/span&gt;&lt;span&gt;🦓 Use Zebra Crossing&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;`;
+      }
+      if (visualType === &quot;food&quot;) {
+        return `&lt;div class=&quot;ad-poster-card&quot;&gt;
+          &lt;div class=&quot;ad-poster-header&quot;&gt;🍎 Healthy Food – Healthy Life | Eat Right... Feel Bright...&lt;/div&gt;
+          &lt;div class=&quot;ad-poster-grid&quot;&gt;
+            &lt;ul class=&quot;ad-bullets&quot;&gt;&lt;li&gt;Fresh Fruits and Vegetables&lt;/li&gt;&lt;li&gt;Milk and Milk Products&lt;/li&gt;&lt;li&gt;Avoid Junk Food&lt;/li&gt;&lt;li&gt;Drink Enough Water&lt;/li&gt;&lt;/ul&gt;
+            &lt;div style=&quot;text-align:center; background:#fff; padding:10px; border-radius:10px; border:2px solid #f59e0b;&quot;&gt;
+              &lt;div style=&quot;font-size:1.7rem;&quot;&gt;🥗🥛🍌🚫🍔&lt;/div&gt;
+              &lt;div style=&quot;font-weight:700; color:#b45309;&quot;&gt;Be Healthy, Be Happy!&lt;/div&gt;
+              &lt;div style=&quot;display:inline-block; margin-top:4px; background:#dc2626; color:#fff; padding:2px 10px; border-radius:6px; font-weight:700; font-size:0.82rem;&quot;&gt;🚫 NO Junk Food (Burgers/Fries)&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;ad-badge-strip&quot;&gt;&lt;span&gt;💪 Healthy Food Today – A Stronger Tomorrow&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;`;
+      }
+      if (visualType === &quot;water&quot;) {
+        return `&lt;div class=&quot;ad-poster-card&quot;&gt;
+          &lt;div class=&quot;ad-poster-header&quot;&gt;💧 Water is Life | Save Water, Save Life — Every Drop Counts...&lt;/div&gt;
+          &lt;div class=&quot;ad-poster-grid&quot;&gt;
+            &lt;ul class=&quot;ad-bullets&quot;&gt;&lt;li&gt;Do not waste water.&lt;/li&gt;&lt;li&gt;Turn off the tap.&lt;/li&gt;&lt;li&gt;Use water wisely.&lt;/li&gt;&lt;li&gt;Keep our planet healthy.&lt;/li&gt;&lt;/ul&gt;
+            &lt;div style=&quot;text-align:center; background:#fff; padding:10px; border-radius:10px; border:2px solid #0284c7;&quot;&gt;
+              &lt;div style=&quot;font-size:1.7rem;&quot;&gt;🧴💧🚰🌏&lt;/div&gt;
+              &lt;div style=&quot;font-weight:700; color:#0369a1;&quot;&gt;[Save Water Bottle Label]&lt;/div&gt;
+              &lt;div style=&quot;display:inline-block; margin-top:4px; background:#15803d; color:#fff; padding:2px 10px; border-radius:6px; font-weight:700; font-size:0.82rem;&quot;&gt;Save Water – Save Earth&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;`;
+      }
+      if (visualType === &quot;library&quot;) {
+        return `&lt;div class=&quot;ad-poster-card&quot;&gt;
+          &lt;div class=&quot;ad-poster-header&quot;&gt;📚 Our Library – For a Better Future | Read • Learn • Grow&lt;/div&gt;
+          &lt;div class=&quot;ad-poster-grid&quot;&gt;
+            &lt;ul class=&quot;ad-bullets&quot;&gt;&lt;li&gt;Free Reading Room&lt;/li&gt;&lt;li&gt;New Books and Magazines&lt;/li&gt;&lt;li&gt;Quiet and Clean Place&lt;/li&gt;&lt;li&gt;Open All Days&lt;/li&gt;&lt;/ul&gt;
+            &lt;div style=&quot;text-align:center; background:#fff; padding:10px; border-radius:10px; border:2px solid #1e3a8a;&quot;&gt;
+              &lt;div style=&quot;font-size:1.7rem;&quot;&gt;📖🏛️✨&lt;/div&gt;
+              &lt;div style=&quot;font-weight:700; color:#1e3a8a;&quot;&gt;PUBLIC LIBRARY&lt;/div&gt;
+              &lt;div style=&quot;display:inline-block; margin-top:4px; background:#facc15; color:#0b132b; padding:2px 10px; border-radius:6px; font-weight:700; font-size:0.82rem;&quot;&gt;💡 Knowledge is Power&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;`;
+      }
+      return &quot;&quot;;
     }
 
     // ========================================================================
@@ -10372,7 +14455,24 @@
         : `${model.title}${model.topicLabel ? ` — ${model.topicLabel}` : &quot; — مشقی پرچہ&quot;}`;
       document.getElementById(&quot;activeModelHeading&quot;).textContent = `${headTitle} (۱۵ سوالات)`;
 
-      if (cfg.kind === &quot;urdu&quot;) {
+      const conceptBox = document.querySelector(&quot;.concept-note-box&quot;);
+      if (cfg.kind === &quot;english&quot;) {
+        conceptBox.classList.add(&quot;english-passage-box&quot;);
+        if (model.passage || model.visualType) {
+          conceptBox.style.display = &quot;block&quot;;
+          document.getElementById(&quot;conceptHeading&quot;).textContent = &quot;📖 &quot; + (model.passageTitle || model.title);
+          document.getElementById(&quot;conceptBody&quot;).innerHTML = buildEnglishAdPosterHtml(model.visualType) + (model.passage ? `&lt;div&gt;${model.passage}&lt;/div&gt;` : &quot;&quot;);
+        } else {
+          conceptBox.style.display = &quot;block&quot;;
+          document.getElementById(&quot;conceptHeading&quot;).textContent = &quot;🔤 English Practice Quiz — Instructions (ہدایات)&quot;;
+          document.getElementById(&quot;conceptBody&quot;).textContent = &quot;Read each question carefully and choose the correct option from (A), (B), (C), or (D). Score 9 or more out of 15 to pass with Congratulations!&quot;;
+        }
+        document.getElementById(&quot;partOneBannerTitle&quot;).textContent = &quot;🔤 English Multiple Choice Questions (Questions 1 to 15)&quot;;
+        document.getElementById(&quot;partOneBannerMarks&quot;).textContent = &quot;Total 15 Marks (Pass: 9 / 15)&quot;;
+        document.getElementById(&quot;partTwoBanner&quot;).style.display = &quot;none&quot;;
+      } else if (cfg.kind === &quot;urdu&quot;) {
+        conceptBox.style.display = &quot;block&quot;;
+        conceptBox.classList.remove(&quot;english-passage-box&quot;);
         document.getElementById(&quot;conceptHeading&quot;).textContent = model.passageTitle;
         document.getElementById(&quot;conceptBody&quot;).textContent = model.passage;
 
@@ -10383,6 +14483,8 @@
           ? &quot;✍️ حصہ دوم: ساتویں جماعت اردو قواعد (گرامر)، بنیادی معلومات اور صحیح و غلط (سوال نمبر 6 تا 15)&quot;
           : &quot;✍️ حصہ دوم: بنیادی معلومات، اردو قواعد (گرامر) اور صحیح و غلط (سوال نمبر 6 تا 15)&quot;;
       } else if (cfg.kind === &quot;intelligence&quot;) {
+        conceptBox.style.display = &quot;block&quot;;
+        conceptBox.classList.remove(&quot;english-passage-box&quot;);
         document.getElementById(&quot;conceptHeading&quot;).textContent = `🧠 موضوع: ${model.title}`;
         document.getElementById(&quot;conceptBody&quot;).textContent = &quot;ہدایت: نیچے دیے گئے تمام 15 ذہنی آزمائش کے سوالات (مع تصویری اشکال و جدول) بغور حل کریں۔ پاس ہونے کے لیے کم از کم 9 درست جوابات ضروری ہیں۔ ٹیسٹ جمع کرنے کے بعد ہر سوال کی تفصیلی وضاحت دکھائی جائے گی۔&quot;;
 
@@ -10390,6 +14492,8 @@
         document.getElementById(&quot;partOneBannerMarks&quot;).textContent = &quot;کل 15 نشانات (پاس: 9 نمبر)&quot;;
         document.getElementById(&quot;partTwoBanner&quot;).style.display = &quot;none&quot;;
       } else {
+        conceptBox.style.display = &quot;block&quot;;
+        conceptBox.classList.remove(&quot;english-passage-box&quot;);
         document.getElementById(&quot;conceptHeading&quot;).textContent = model.conceptTitle;
         document.getElementById(&quot;conceptBody&quot;).textContent = model.conceptText;
 
@@ -10420,7 +14524,7 @@
       const card = document.createElement(&quot;div&quot;);
       card.id = `q-box-${qIdx}`;
 
-      let cardClasses = &quot;question-box&quot;;
+      let cardClasses = &quot;question-box&quot; + (cfg.kind === &quot;english&quot; ? &quot; english-ltr-card&quot; : &quot;&quot;);
       if (paperSubmitted) {
         const isOk = selectedAnswers[qIdx] === qItem.ans;
         cardClasses += isOk ? &quot; correct-card-highlight&quot; : &quot; wrong-card-highlight&quot;;
@@ -10432,7 +14536,7 @@
       const uNum = URDU_NUMS[qIdx + 1] || (qIdx + 1);
       const topicLabel = cfg.kind === &quot;urdu&quot;
         ? qItem.type
-        : (cfg.kind === &quot;intelligence&quot; ? &quot;ذہنی آزمائش (Intelligence)&quot; : `ریاضی : ${qItem.sub}`);
+        : (cfg.kind === &quot;english&quot; ? `English : ${qItem.sub}` : (cfg.kind === &quot;intelligence&quot; ? &quot;ذہنی آزمائش (Intelligence)&quot; : `ریاضی : ${qItem.sub}`));
       const visualHtml = qItem.visual ? `&lt;div class=&quot;visual-aid-box&quot;&gt;${qItem.visual}&lt;/div&gt;` : &quot;&quot;;
 
       card.innerHTML = `
@@ -10464,8 +14568,9 @@
           }
         }
 
+        const optBadge = cfg.kind === &quot;english&quot; ? [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;][oIdx] : CHOICE_LETTERS[oIdx];
         btn.innerHTML = `
-          &lt;span class=&quot;choice-letter&quot;&gt;${CHOICE_LETTERS[oIdx]}&lt;/span&gt;
+          &lt;span class=&quot;choice-letter&quot;&gt;${optBadge}&lt;/span&gt;
           &lt;span&gt;${optText}&lt;/span&gt;
         `;
         btn.onclick = () =&gt; selectChoice(qIdx, oIdx);
@@ -10476,16 +14581,18 @@
         const expEl = card.querySelector(`#exp-for-${qIdx}`);
         const isOk = selectedAnswers[qIdx] === qItem.ans;
         const expDetail = qItem.exp ? ` — ${qItem.exp}` : &quot;&quot;;
+        const optLetters = cfg.kind === &quot;english&quot; ? [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;] : CHOICE_LETTERS;
         if (isOk) {
           expEl.className = &quot;explanation-strip exp-ok&quot;;
-          expEl.innerHTML = `✅ &lt;strong&gt;درست جواب!&lt;/strong&gt; (${CHOICE_LETTERS[qItem.ans]}: ${qItem.opts[qItem.ans]})${expDetail}`;
+          expEl.innerHTML = cfg.kind === &quot;english&quot;
+            ? `✅ &lt;strong&gt;Correct!&lt;/strong&gt; (${optLetters[qItem.ans]}: ${qItem.opts[qItem.ans]})${expDetail}`
+            : `✅ &lt;strong&gt;درست جواب!&lt;/strong&gt; (${optLetters[qItem.ans]}: ${qItem.opts[qItem.ans]})${expDetail}`;
         } else {
           const userChosenText = qItem.opts[selectedAnswers[qIdx]];
           expEl.className = &quot;explanation-strip exp-bad&quot;;
-          expEl.innerHTML = `
-            ❌ &lt;strong&gt;غلط جواب:&lt;/strong&gt; آپ نے &quot;(${CHOICE_LETTERS[selectedAnswers[qIdx]]}) ${userChosenText}&quot; منتخب کیا، جبکہ &lt;strong&gt;درست جواب &quot;(${CHOICE_LETTERS[qItem.ans]}) ${qItem.opts[qItem.ans]}&quot;&lt;/strong&gt; ہے۔
-            ${qItem.exp ? `&lt;br/&gt;💡 &lt;strong&gt;وضاحت:&lt;/strong&gt; ${qItem.exp}` : &quot;&quot;}
-          `;
+          expEl.innerHTML = cfg.kind === &quot;english&quot;
+            ? `❌ &lt;strong&gt;Wrong!&lt;/strong&gt; You selected &quot;(${optLetters[selectedAnswers[qIdx]]}) ${userChosenText}&quot;, whereas the &lt;strong&gt;correct answer is &quot;(${optLetters[qItem.ans]}) ${qItem.opts[qItem.ans]}&quot;&lt;/strong&gt;.${qItem.exp ? `&lt;br/&gt;💡 &lt;strong&gt;Explanation:&lt;/strong&gt; ${qItem.exp}` : &quot;&quot;}`
+            : `❌ &lt;strong&gt;غلط جواب:&lt;/strong&gt; آپ نے &quot;(${optLetters[selectedAnswers[qIdx]]}) ${userChosenText}&quot; منتخب کیا، جبکہ &lt;strong&gt;درست جواب &quot;(${optLetters[qItem.ans]}) ${qItem.opts[qItem.ans]}&quot;&lt;/strong&gt; ہے۔${qItem.exp ? `&lt;br/&gt;💡 &lt;strong&gt;وضاحت:&lt;/strong&gt; ${qItem.exp}` : &quot;&quot;}`;
         }
       }
 
@@ -10617,18 +14724,28 @@
       if (passed) {
         certPanel.className = &quot;result-certificate-panel cert-pass&quot;;
         emblem.textContent = &quot;🏆💐🌟&quot;;
-        heading.textContent = `مبارکباد ${studentName}! آپ کامیاب ہو گئے ہیں (PASS)`;
-        guidance.textContent = `ماشاء اللہ! آپ نے ${cfg.shortName} کے 15 میں سے ${score} سوالات کے درست جوابات دے کر شاندار کامیابی حاصل کی ہے۔ اسی لگن سے تیاری جاری رکھیں!`;
-        document.getElementById(&quot;certOutStatus&quot;).textContent = &quot;✅ کامیاب (PASS)&quot;;
+        heading.textContent = cfg.kind === &quot;english&quot;
+          ? `🎉 Congratulations ${studentName}! You Passed! (مبارکباد)`
+          : `مبارکباد ${studentName}! آپ کامیاب ہو گئے ہیں (PASS)`;
+        guidance.textContent = cfg.kind === &quot;english&quot;
+          ? `Well done! You scored ${score} out of 15 in ${cfg.shortName} (minimum 9 required). Keep up the excellent work!`
+          : `ماشاء اللہ! آپ نے ${cfg.shortName} کے 15 میں سے ${score} سوالات کے درست جوابات دے کر شاندار کامیابی حاصل کی ہے۔ اسی لگن سے تیاری جاری رکھیں!`;
+        document.getElementById(&quot;certOutStatus&quot;).textContent = cfg.kind === &quot;english&quot; ? &quot;✅ CONGRATULATIONS (PASS)&quot; : &quot;✅ کامیاب (PASS)&quot;;
         document.getElementById(&quot;certOutStatus&quot;).style.color = &quot;#15803d&quot;;
+        playPortalPassSound();
         launchCelebrationConfetti();
       } else {
         certPanel.className = &quot;result-certificate-panel cert-retry&quot;;
         emblem.textContent = &quot;📖💪✨&quot;;
-        heading.textContent = `مزید محنت کریں (Try Again) — ${studentName}`;
-        guidance.textContent = `آپ نے 15 میں سے ${score} نمبر حاصل کیے ہیں۔ کامیابی کے لیے کم از کم 9 نمبر درکار ہیں۔ نیچے غلط سوالات کی تفصیل دیکھیں اور دوبارہ مشق کریں!`;
-        document.getElementById(&quot;certOutStatus&quot;).textContent = &quot;⚠️ مزید محنت کریں (&lt; 9)&quot;;
+        heading.textContent = cfg.kind === &quot;english&quot;
+          ? `🔄 Try Again! (مزید محنت کریں) — ${studentName}`
+          : `مزید محنت کریں (Try Again) — ${studentName}`;
+        guidance.textContent = cfg.kind === &quot;english&quot;
+          ? `You scored ${score} out of 15. At least 9 correct answers are required to pass. Review the explanations below and Try Again!`
+          : `آپ نے 15 میں سے ${score} نمبر حاصل کیے ہیں۔ کامیابی کے لیے کم از کم 9 نمبر درکار ہیں۔ نیچے غلط سوالات کی تفصیل دیکھیں اور دوبارہ مشق کریں!`;
+        document.getElementById(&quot;certOutStatus&quot;).textContent = cfg.kind === &quot;english&quot; ? &quot;⚠️ TRY AGAIN (&lt; 9)&quot; : &quot;⚠️ مزید محنت کریں (&lt; 9)&quot;;
         document.getElementById(&quot;certOutStatus&quot;).style.color = &quot;#b91c1c&quot;;
+        playPortalRetrySound();
       }
 
       const wrongBox = document.getElementById(&quot;wrongQuestionsSummaryBox&quot;);
