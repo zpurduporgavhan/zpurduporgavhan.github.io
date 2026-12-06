@@ -125,3 +125,20 @@ footer a{color:var(--gold);text-decoration:none}
 /* Scholarship wrapper */
 .embed-frame{display:block;width:100%;min-height:90vh;border:0;background:#fff}
 .embed-note{max-width:1200px;margin:0 auto;padding:10px 18px;font-size:.85rem;color:var(--text-muted);text-align:center}
+
+/* CTET buttons */
+.ctet-section{margin:0 0 38px}
+.ctet-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:900px;margin:0 auto}
+.ctet-btn{position:relative;display:flex;flex-direction:column;gap:8px;padding:24px 24px 20px;border-radius:18px;color:#fff;text-decoration:none;overflow:hidden;box-shadow:0 8px 24px rgba(13,59,110,.22);transition:transform .22s,box-shadow .22s}
+.ctet-btn::after{content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.1);transition:transform .35s}
+.ctet-btn-dec{background:linear-gradient(135deg,#4338ca,#1e3a8a)}
+.ctet-btn-feb{background:linear-gradient(135deg,#059669,#0f766e)}
+.ctet-btn:hover,.ctet-btn:focus-visible{transform:translateY(-5px);box-shadow:0 16px 34px rgba(13,59,110,.32)}
+.ctet-btn:hover::after{transform:scale(1.6)}
+.ctet-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.ctet-badge{align-self:flex-start;background:var(--gold);color:#1a1a1a;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 12px;border-radius:999px}
+.ctet-title{font-size:clamp(1.1rem,3.6vw,1.35rem);font-weight:800;line-height:1.3}
+.ctet-meta{font-size:.85rem;opacity:.9}
+.ctet-go{margin-top:6px;font-weight:700;font-size:.95rem}
+.ctet-btn:hover .ctet-go{text-decoration:underline}
+@media(max-width:520px){.ctet-btn{padding:20px 18px 16px}}
