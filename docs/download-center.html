@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<base target="_blank">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teachers Software – Download Center</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --primary-dark: #0c2340;
+  --primary: #0f5c73;
+  --accent: #10a396;
+  --accent-light: #e2f7f4;
+  --bg: #f0f5fa;
+  --surface: #ffffff;
+  --text: #1e2d3d;
+  --muted: #5a6c7d;
+  --border: #e1ebf2;
+  --shadow-sm: 0 6px 20px rgba(12, 35, 64, 0.06);
+  --shadow-md: 0 14px 36px rgba(12, 35, 64, 0.10);
+  --shadow-lg: 0 20px 45px rgba(12, 35, 64, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at top right, rgba(16, 163, 150, 0.09), transparent 36%),
+    radial-gradient(circle at bottom left, rgba(15, 92, 115, 0.08), transparent 38%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'Inter', 'Noto Nastaliq Urdu', sans-serif;
+  line-height: 2.1;
+  min-height: 100vh;
+}
+
+/* Header / Hero */
+header {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0b1f3a 0%, #0f4c64 48%, #0e8a80 100%);
+  color: #ffffff;
+  padding: 68px 20px 88px;
+  text-align: center;
+}
+
+header::before,
+header::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+
+header::before {
+  width: 340px;
+  height: 340px;
+  top: -120px;
+  right: -90px;
+}
+
+header::after {
+  width: 260px;
+  height: 260px;
+  bottom: -90px;
+  left: -60px;
+}
+
+header h1 {
+  position: relative;
+  z-index: 1;
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: clamp(28px, 4.5vw, 42px);
+  font-weight: 700;
+  line-height: 1.9;
+  margin-bottom: 14px;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+}
+
+header p {
+  position: relative;
+  z-index: 1;
+  font-size: 16px;
+  color: #e4f8ff;
+}
+
+header p:first-of-type {
+  display: inline-block;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  padding: 5px 18px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+header p:last-of-type {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 18px;
+  color: #d6f5f2;
+}
+
+/* Container */
+.container {
+  max-width: 1140px;
+  margin: -46px auto 30px;
+  padding: 0 18px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Sections */
+.section {
+  background: var(--surface);
+  border-radius: 22px;
+  padding: 32px 30px;
+  margin-bottom: 26px;
+  border: 1px solid rgba(225, 235, 242, 0.9);
+  border-right: 5px solid var(--accent);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: fadeUp 0.6s ease both;
+}
+
+.section:hover {
+  box-shadow: var(--shadow-md);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h2 {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  color: var(--primary);
+  font-size: 25px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #ebf3f7;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+h2::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  box-shadow: 0 0 0 4px var(--accent-light);
+  flex-shrink: 0;
+}
+
+p, li {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 16.5px;
+  color: var(--text);
+}
+
+p + p {
+  margin-top: 8px;
+}
+
+/* Styled Feature List (UL) */
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+ul li {
+  background: linear-gradient(135deg, #f6fbfd, #edf7f6);
+  border: 1px solid #d9ebe9;
+  border-radius: 14px;
+  padding: 12px 16px 12px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+ul li:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+ul li::before {
+  content: "✓";
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 7px;
+}
+
+/* Software Grid & Cards */
+.software-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.software-card {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px 20px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 8px 22px rgba(12, 35, 64, 0.05);
+}
+
+.software-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #0f5c73, #10a396);
+}
+
+.software-card:nth-child(1)::before { background: linear-gradient(90deg, #2563eb, #38bdf8); }
+.software-card:nth-child(2)::before { background: linear-gradient(90deg, #059669, #34d399); }
+.software-card:nth-child(3)::before { background: linear-gradient(90deg, #d97706, #fbbf24); }
+.software-card:nth-child(4)::before { background: linear-gradient(90deg, #dc2626, #fb7185); }
+.software-card:nth-child(5)::before { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
+
+.software-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: #b7dedb;
+}
+
+.software-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 14px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e6f6f4;
+  font-size: 34px;
+  box-shadow: 0 8px 18px rgba(16, 163, 150, 0.14);
+  transition: transform 0.3s ease;
+}
+
+.software-card:nth-child(1) .software-icon { background: #eaf2ff; box-shadow: 0 8px 18px rgba(37, 99, 235, 0.14); }
+.software-card:nth-child(2) .software-icon { background: #e6f9f1; box-shadow: 0 8px 18px rgba(5, 150, 105, 0.14); }
+.software-card:nth-child(3) .software-icon { background: #fff5e3; box-shadow: 0 8px 18px rgba(217, 119, 6, 0.14); }
+.software-card:nth-child(4) .software-icon { background: #ffecee; box-shadow: 0 8px 18px rgba(220, 38, 38, 0.14); }
+.software-card:nth-child(5) .software-icon { background: #f3eeff; box-shadow: 0 8px 18px rgba(124, 58, 237, 0.14); }
+
+.software-card:hover .software-icon {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+.software-card h3 {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 22px;
+  color: #103b52;
+  margin-bottom: 4px;
+}
+
+.software-card p {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  direction: ltr;
+}
+
+.info {
+  background: #f4f9fc;
+  border: 1px dashed #c8dce6;
+  border-radius: 12px;
+  padding: 12px 10px;
+  margin: 16px 0 18px;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: #2f4659;
+}
+
+.info b {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  color: var(--primary);
+  font-size: 14.5px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  padding: 11px 22px;
+  border-radius: 12px;
+  color: #ffffff;
+  font-family: 'Inter', 'Noto Nastaliq Urdu', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #0b7a75, #10a396);
+  box-shadow: 0 6px 16px rgba(16, 163, 150, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(16, 163, 150, 0.36);
+  filter: brightness(1.05);
+}
+
+.btn.secondary {
+  background: linear-gradient(135deg, #1d5b96, #2b7bc4);
+}
+
+/* Numbered Steps (OL) */
+ol {
+  list-style: none;
+  counter-reset: step-counter;
+  padding: 0;
+  margin: 14px 0 18px;
+  display: grid;
+  gap: 12px;
+}
+
+ol li {
+  counter-increment: step-counter;
+  background: #f8fbfd;
+  border: 1px solid #e2edf3;
+  border-radius: 14px;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+}
+
+ol li::before {
+  content: counter(step-counter);
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0f5c73, #10a396);
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(15, 92, 115, 0.25);
+}
+
+/* Highlight note inside activation section */
+.section b {
+  color: #0b6b64;
+}
+
+/* Contact Section */
+.contact {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0b1f3a 0%, #0f4c64 55%, #0e7c74 100%);
+  color: #ffffff;
+  text-align: center;
+  border-radius: 24px;
+  padding: 42px 24px;
+  box-shadow: var(--shadow-lg);
+}
+
+.contact::before {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  top: -110px;
+  left: -80px;
+  pointer-events: none;
+}
+
+.contact h2 {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.2);
+  justify-content: center;
+}
+
+.contact h2::before {
+  display: none;
+}
+
+.contact p {
+  color: #e6f6fb;
+  margin: 10px 0;
+}
+
+.contact p:nth-of-type(2),
+.contact p:nth-of-type(3) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 8px 20px;
+  border-radius: 999px;
+  margin: 10px 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  direction: ltr;
+}
+
+.contact a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.contact .btn {
+  display: inline-flex;
+  margin: 22px auto 4px;
+  padding: 13px 32px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #1ea964, #25d366);
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 16px;
+}
+
+.contact .btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 28px rgba(37, 211, 102, 0.45);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 26px 18px 34px;
+  color: #607285;
+  font-size: 13.5px;
+  line-height: 2;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  header {
+    padding: 50px 16px 72px;
+  }
+  .container {
+    margin-top: -36px;
+    padding: 0 12px;
+  }
+  .section {
+    padding: 22px 18px;
+    border-radius: 18px;
+  }
+  h2 {
+    font-size: 21px;
+  }
+  .contact {
+    padding: 32px 16px;
+  }
+  .contact p:nth-of-type(2),
+  .contact p:nth-of-type(3) {
+    display: flex;
+    justify-content: center;
+    margin: 10px auto;
+    width: fit-content;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h1>اساتذہ کرام کے لیے ایک بہترین سہولت!</h1>
+ <p>Teachers Educational & School Management Software</p>
+ <p>تعلیمی اور دفتری کام اب پہلے سے زیادہ آسان</p>
+</header>
+
+<div class="container">
+
+<section class="section">
+<h2>سافٹ ویئر کا تعارف</h2>
+
+<p>
+اب جماعت اول تا دہم تک کے اساتذہ اپنے تعلیمی اور دفتری کام نہایت آسانی اور کم وقت میں مکمل کر سکتے ہیں۔
+</p>
+
+<p>اس سافٹ ویئر کے ذریعے آپ درج ذیل تمام کام بآسانی تیار کر سکتے ہیں:</p>
+
+<ul>
+<li>جماعت اول تا دہم کے طلبہ کے نتائج (Result)</li>
+<li>طلبہ کی نوٹ بُک (Nond Wahi)</li>
+<li>طلبہ کے شناختی کارڈ (ID Card)</li>
+<li>پروگریس کارڈ (Progress Card)</li>
+<li>اسکول اور دفتری امور سے متعلق مختلف دستاویزات اور دیگر ضروری کام۔</li>
+</ul>
+</section>
+
+<section class="section">
+<h2>سافٹ ویئر ڈاؤن لوڈ کریں</h2>
+
+<p>
+ہر سافٹ ویئر میں دو جماعتوں کو شامل کیا گیا ہے۔
+آپ اپنی جماعت کے مطابق متعلقہ سافٹ ویئر ڈاؤن لوڈ کر سکتے ہیں۔
+</p>
+
+<div class="software-grid">
+
+<div class="software-card">
+ <div class="software-icon">📘</div>
+ <h3>جماعت 1 تا 2</h3>
+ <p>Class 1st & 2nd Software</p>
+ <div class="info">
+  <b>خصوصیات:</b><br>
+  Result, Nond Wahi, ID Card, Progress Card
+ </div>
+ <a href="https://drive.google.com/file/d/1u0iTQYEPXrlMpnQNQMNSpMVbhuTNb7eO/view?usp=drive_link" class="btn">⬇ Download Software</a>
+</div>
+
+<div class="software-card">
+ <div class="software-icon">📗</div>
+ <h3>جماعت 3 تا 4</h3>
+ <p>Class 3rd & 4th Software</p>
+ <div class="info">
+  <b>خصوصیات:</b><br>
+  Result, Nond Wahi, ID Card, Progress Card
+ </div>
+ <a href="https://drive.google.com/file/d/1AHSX7XuIlkgkNEZBxbX0d11lgbgAU5ub/view?usp=drive_link" class="btn">⬇ Download Software</a>
+</div>
+
+<div class="software-card">
+ <div class="software-icon">📙</div>
+ <h3>جماعت 5 تا 8</h3>
+ <p>Class 5th & 8th Software</p>
+ <div class="info">
+  <b>خصوصیات:</b><br>
+  Result, Nond Wahi, ID Card, Progress Card
+ </div>
+ <a href="https://drive.google.com/file/d/1067LVER92zDXHuo_oz2yKA0LWxb2MOgz/view?usp=drive_link" class="btn">⬇ Download Software</a>
+</div>
+
+<div class="software-card">
+ <div class="software-icon">📕</div>
+ <h3>جماعت 7 تا 6</h3>
+ <p>Class 6th & 7th Software</p>
+ <div class="info">
+  <b>خصوصیات:</b><br>
+  Result, Nond Wahi, ID Card, Progress Card
+ </div>
+ <a href="https://drive.google.com/file/d/1s3eUyyt4KQ1xx5LsdVITlaoi0Xi3xFmK/view?usp=drive_link" class="btn">⬇ Download Software</a>
+</div>
+
+<div class="software-card">
+ <div class="software-icon">🎓</div>
+ <h3>جماعت 9 تا 10</h3>
+ <p>Class 9th & 10th Software</p>
+ <div class="info">
+  <b>خصوصیات:</b><br>
+  Result, Nond Wahi, ID Card, Progress Card
+ </div>
+ <a href="https://drive.google.com/file/d/12rTcq7FTYnVWElimmORIIsk95EqNSKJq/view?usp=drive_link" class="btn">⬇ Download Software</a>
+</div>
+
+</div>
+</section>
+
+<section class="section">
+<h2>سافٹ ویئر ڈاؤن لوڈ کرنے کا طریقہ</h2>
+
+<p>
+سب سے پہلے سافٹ ویئر ڈاؤن لوڈ کریں اور اس کا ڈیمو استعمال کرکے اچھی طرح جانچ لیں۔ اگر آپ کو سافٹ ویئر پسند آئے تو اسے خرید سکتے ہیں۔
+</p>
+</section>
+
+<section class="section">
+<h2>سافٹ ویئر خریدنے اور ایکٹیویشن کا طریقہ</h2>
+
+<ol>
+<li>سافٹ ویئر انسٹال کرنے کے بعد اس میں دی گئی ادائیگی (Payment) مکمل کریں۔</li>
+<li>ادائیگی کی اسکرین شاٹ لیں۔</li>
+<li>ادائیگی کے نیچے ظاہر ہونے والی اپنی مشین آئی ڈی (Machine ID) بھی نوٹ کریں۔</li>
+<li>ادائیگی کی اسکرین شاٹ اور مشین آئی ڈی نیچے دیے گئے واٹس ایپ نمبر پر بھیج دیں۔</li>
+</ol>
+
+<p><b>آپ کو سافٹ ویئر کی ایکٹیویشن کی (Activation Key) فراہم کر دی جائے گی۔</b></p>
+</section>
+
+<section class="section">
+<h2>تکنیکی معاونت اور رہنمائی</h2>
+
+<p>
+اگر سافٹ ویئر استعمال کرنے کے دوران کسی قسم کی پریشانی یا مسئلہ پیش آئے تو آپ صبح 9:00 بجے سے شام 7:00 بجے تک دیے گئے واٹس ایپ نمبر پر پیغام بھیج کر رہنمائی حاصل کر سکتے ہیں۔
+</p>
+</section>
+
+<section class="section">
+<h2>ہماری کوشش</h2>
+
+<p>
+ہماری کوشش ہے کہ جدید ٹیکنالوجی کے ذریعے اساتذہ کے بڑھتے ہوئے کام اور ذمہ داریوں کو آسان بنایا جائے اور ان کا قیمتی وقت بچایا جا سکے۔
+</p>
+
+<p>آپ کی تجاویز اور آراء ہمارے لیے بہت اہم ہیں۔</p>
+</section>
+
+<section class="contact">
+<h2>رابطہ کریں</h2>
+
+<p>سافٹ ویئر کی خریداری، ایکٹیویشن اور تکنیکی معاونت کے لیے رابطہ کریں۔</p>
+
+<p>📱 WhatsApp: <a href="https://wa.me/919970442078">9970442078</a></p>
+
+<p>✉ Email: <a href="mailto:tsahersky@gmail.com">tsahersky@gmail.com</a></p>
+
+<a class="btn" href="https://wa.me/919970442078?text=Assalamualaikum%2C%20mujhe%20software%20ke%20bare%20mein%20maloomat%20chahiye">
+WhatsApp پر پیغام بھیجیں
+</a>
+
+</section>
+
+</div>
+
+<footer>
+© 2026 Teachers Software | All Rights Reserved
+<br>
+اساتذہ کی آسانی ہمارا مقصد
+</footer>
+
+</body>
+</html>
