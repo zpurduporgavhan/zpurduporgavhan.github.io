@@ -7,6 +7,51 @@
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/png" href="photos/school_logo.png">
 <style>
+  /* Fix full image visibility without cropping inside slider */
+  main .slider {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: hidden;
+    background: #0b2522;
+    border-radius: 12px;
+  }
+  main .slider .slide {
+    display: none;
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: 78vh;
+    object-fit: contain !important;
+    margin: 0 auto;
+  }
+  main .slider .slide.active {
+    display: block;
+  }
+  main .slider .slider-caption {
+    position: static !important;
+    transform: none !important;
+    width: 100%;
+    padding: 10px 16px;
+    background: rgba(7, 37, 34, 0.92);
+    color: #ffffff;
+    text-align: center;
+    font-weight: 600;
+  }
+  main .slider .slider-dots {
+    position: static !important;
+    transform: none !important;
+    padding: 10px 12px 14px;
+    background: rgba(7, 37, 34, 0.96);
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  /* Zeducation Software Download Highlight */
   .zeducation-promo {
     margin: 24px 0;
     padding: 22px 24px;
